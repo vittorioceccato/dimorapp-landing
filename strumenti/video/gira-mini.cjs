@@ -439,6 +439,27 @@ const VIDEO = {
     f.scorri(nonCambia.y + nonCambia.h + 60 - VISTA, 0.8); f.evidenzia(nonCambia); f.resta(1.8);
     f.chiudi();
   },
+  // Soldi della casa (0.9.67): la carta in Home con «Possibili € X», poi la pagina con le voci della casa, ognuna con la
+  // sua cifra e la sua fonte. La scena è quella dell'app (scena/soldi): regole vere, dati inventati (il bilocale di Laura,
+  // 4+4 a € 800, l'indice ISTAT vero registrato per i banchi).
+  async 'soldi-della-casa'(f) {
+    const p = await apri('/auth/video-novita/soldi?vista=home', '[data-scena="soldi"][data-montata="si"]');
+    const home = await foto(p);
+    const carta = await rett(p, '[...document.querySelectorAll("[data-inquadra=carta-soldi]")][0]');
+    await p.close();
+    const q = await apri('/auth/video-novita/soldi?vista=pagina', '[data-scena="soldi"][data-montata="si"]');
+    const pagina = await foto(q);
+    const testata = await rett(q, '[...document.querySelectorAll("[data-inquadra=testata-soldi]")][0]');
+    const spese = await rett(q, '[...document.querySelectorAll("[data-voce=conguaglio_inquilino]")][0]');
+    const istat = await rett(q, '[...document.querySelectorAll("[data-voce=istat_da_chiedere]")][0]');
+    await q.close();
+    f.inizia(home, carta.y - 40);
+    f.resta(0.6); f.evidenzia(carta); f.resta(1.4); f.spegni(); f.tocca(carta);
+    f.stacca(pagina, testata.y - 16); f.resta(1.2);
+    f.scorri(spese.y - 30, 0.9); f.evidenzia(spese); f.resta(1.6); f.spegni();
+    f.scorri(istat.y - 30, 0.9); f.evidenzia(istat); f.resta(2.0);
+    f.chiudi();
+  },
 };
 
 (async () => {
