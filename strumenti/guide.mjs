@@ -29,7 +29,7 @@ export const GUIDE = [
           "L'IMU si paga in due rate: l'acconto entro il 16 giugno e il saldo entro il 16 dicembre. La casa in cui vivi non la paga, salvo le case di categoria A/1, A/8 e A/9. La pagano la seconda casa e le pertinenze oltre la prima per ciascuna categoria (C/2 cantine, C/6 box, C/7 tettoie).",
           "Le aliquote le decide ogni Comune. Contano quelle pubblicate sul sito del Dipartimento delle Finanze entro il 28 ottobre: se il Comune non le pubblica in tempo, valgono quelle dell'anno prima.",
         ],
-        dimora: 'Dimora calcola acconto e saldo con il prospetto delle aliquote del tuo Comune e li mette fra le scadenze, con la delibera da cui vengono.',
+        dimora: 'Dimora stima acconto e saldo con il prospetto delle aliquote del tuo Comune, con la delibera da cui vengono, e con un tocco li mette fra le scadenze.',
       },
       {
         titolo: "Contratto d'affitto: 30 giorni",
@@ -45,7 +45,7 @@ export const GUIDE = [
         paragrafi: [
           "Se il contratto lo prevede, all'anniversario il canone si può aggiornare con la variazione dell'indice ISTAT dei prezzi per le famiglie di operai e impiegati (FOI), nella misura scritta nel contratto. Nei contratti a canone concordato la misura non supera il 75% della variazione.",
           "Con la cedolare secca l'aggiornamento è sospeso per legge per tutta la durata dell'opzione, anche se il contratto lo prevede.",
-          "Dal gennaio 2026 l'ISTAT pubblica l'indice con base 2025. Per confrontare un mese del 2025 con uno del 2026 si usa il coefficiente di raccordo fra le due basi: 1,214.",
+          "Dai dati di gennaio 2026 l'ISTAT pubblica l'indice con base 2025. Per confrontare un mese del 2025 con uno del 2026 si usa il coefficiente di raccordo fra le due basi: 1,214.",
         ],
         dimora: "Dimora segue l'indice ufficiale e all'anniversario ti propone il canone aggiornato, con l'indice, i mesi e la fonte. Il canone non cambia da solo: decidi tu.",
         collegamento: { testo: "L'adeguamento ISTAT in Dimora", indirizzo: '/novita/istat-automatico' },
