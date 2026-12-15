@@ -237,7 +237,7 @@ ${a.passi.map((p) => `        <li>${esc(p)}</li>`).join('\n')}
       <p>${esc(a.alComando)}</p>
       <div class="articolo-azione">
         <a class="btn btn-principale btn-grande" href="${ISCRIZIONE}" data-evento="clic_inizia_prova" data-posizione="articolo_${s.id.replace(/-/g, '_')}">${esc(PARTI.azione)}</a>
-        <p class="apertura-nota">30 giorni, 20 letture con l'AI, senza carta.</p>
+        <p class="apertura-nota">Senza carta e senza addebiti automatici.</p>
       </div>
       <p class="articolo-firma">${esc(firmaDi(s))}</p>
 ${a.fonti.length ? `      <section class="articolo-fonti" aria-labelledby="fonti-titolo">
