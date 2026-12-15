@@ -392,6 +392,39 @@ const VIDEO = {
     f.stacca(sc, riga.y - 90); f.evidenzia(riga); f.resta(2.2);
     f.chiudi();
   },
+  // L'adeguamento ISTAT (0.9.61): la clausola del contratto si conferma una volta, poi Dimora propone il canone aggiornato
+  // con l'indice, i mesi e la fonte. La scena è quella del ramo delle Novità dell'app (scena/istat), coi numeri veri
+  // dell'ISTAT registrati per i banchi (agosto 2026 su agosto 2025, +3,4%).
+  async 'istat-automatico'(f) {
+    const apriTutto = (p) => p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true }));
+    const bottone = (t) => `[...document.querySelectorAll('[data-inquadra=istat] button')].find((b) => b.textContent.trim() === ${JSON.stringify(t)})`;
+    const p = await apri('/auth/video-novita/istat?stato=da_confermare', '[data-scena="istat"][data-montata="si"]');
+    await apriTutto(p); await dormi(600);
+    const s0 = await foto(p);
+    const domanda = await rett(p, conTesto('Il contratto prevede', 'p,div,span'));
+    const b75 = await rett(p, bottone('75%'));
+    await p.evaluate((c) => (0, eval)(c).click(), bottone('75%')); await dormi(400);
+    const s1 = await foto(p);
+    const mese = await rett(p, bottone('Due mesi prima dell’anniversario'));
+    await p.evaluate((c) => (0, eval)(c).click(), bottone('Due mesi prima dell’anniversario')); await dormi(400);
+    const s2 = await foto(p);
+    const conferma = await rett(p, bottone('Conferma la clausola'));
+    await p.close();
+    const q = await apri('/auth/video-novita/istat?stato=pronta', '[data-scena="istat"][data-montata="si"]');
+    await apriTutto(q); await dormi(600);
+    const pronta = await foto(q);
+    const clausola = await rett(q, conTesto('Clausola ISTAT del contratto', 'p,div'));
+    const proposta = await rett(q, conTesto('Canone proposto', 'p'));
+    const nonCambia = await rett(q, conTesto('Il canone non cambia da solo', 'p'));
+    await q.close();
+    f.inizia(s0, domanda.y - 16);
+    f.resta(0.9); f.scorri(b75.y - 110, 0.6); f.tocca(b75, s1); f.resta(0.3);
+    f.scorri(mese.y - 120, 0.7); f.tocca(mese, s2); f.resta(0.2);
+    f.scorri(conferma.y - 150, 0.5); f.tocca(conferma);
+    f.stacca(pronta, clausola.y - 14); f.resta(0.4); f.evidenzia(proposta); f.resta(1.6); f.spegni();
+    f.scorri(nonCambia.y + nonCambia.h + 60 - VISTA, 0.8); f.evidenzia(nonCambia); f.resta(1.8);
+    f.chiudi();
+  },
 };
 
 (async () => {

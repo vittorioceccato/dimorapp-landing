@@ -196,9 +196,12 @@ export const NOVITA_LANDING = {
 // La pagina che elenca tutte le novità (/novita) e il titolo delle «altre novità» in fondo agli articoli.
 export const PAGINA_NOVITA = {
   titolo: 'Le novità di Dimora',
-  sotto: 'Che cosa abbiamo aggiunto a Dimora, raccontato una cosa per volta.',
-  descrizione: 'Le novità di Dimora, una per una: che cosa fa, come si usa, con le fonti.',
+  // Nono giro (15/12): l'introduzione delle note di versione dell'app (INTRODUZIONE_NOVITA in lib/novita.ts).
+  sotto: 'Lavoriamo per toglierti qualche pensiero sulle tue case. Qui trovi che cosa cambia in Dimora a ogni aggiornamento, dal più recente, e le regole che contano per chi ha casa.',
+  descrizione: "Le novità di Dimora, aggiornamento per aggiornamento, e le regole che contano per chi ha casa, con le fonti.",
   altre: 'Le altre novità',
+  aggiornamenti: 'Gli aggiornamenti',
+  ultimo: 'Ultimo aggiornamento',
 };
 
 // Quanti tipi di documenti la lettura riconosce: la decina sotto il numero vero. Il numero vero (25/10/2026, app a

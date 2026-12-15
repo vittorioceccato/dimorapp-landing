@@ -1,0 +1,300 @@
+{
+  "generato": "lib/novita.ts",
+  "storie": [
+    {
+      "id": "istat-automatico",
+      "versione": "0.9.61",
+      "nomeVersione": "Dimora 0.9.61",
+      "data": "2026-12-15",
+      "dataLunga": "15 dicembre 2026",
+      "titolo": "L'adeguamento ISTAT, calcolato per te.",
+      "testo": "Confermi una volta la clausola ISTAT del contratto. Quando l'ISTAT pubblica l'indice che serve, Dimora ti propone il canone aggiornato, con l'indice, i mesi e la fonte. Il canone non cambia da solo: decidi tu.",
+      "disegno": "istat",
+      "video": {
+        "mp4": "/novita/istat-automatico.mp4",
+        "locandina": "/novita/istat-automatico.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Confermi la clausola una volta: Dimora segue l'indice ufficiale e all'anniversario ti propone il nuovo canone, con la fonte.",
+        "perche": [
+          "Molti contratti d'affitto hanno una riga sull'aggiornamento ISTAT. Ogni anno, all'anniversario, servono l'indice giusto, il mese giusto e la misura giusta: tutta la variazione o il 75%. Non è un conto difficile, ma va fatto al momento giusto, e capita di rimandarlo.",
+          "Negli ultimi anni non è stato un dettaglio: i prezzi per le famiglie di operai e impiegati, l'indice che si usa per gli affitti, sono saliti dell'8,1% nel 2022 e del 5,4% nel 2023, poi dello 0,8% nel 2024 e dell'1,4% nel 2025. Su un canone di 800 euro al mese, un adeguamento del 5% vale 480 euro l'anno."
+        ],
+        "passi": [
+          "Nella scheda del contratto confermi una volta la clausola ISTAT: se il contratto la prevede, in che misura e quale mese dell'indice usa.",
+          "Ogni notte Dimora controlla se l'ISTAT ha pubblicato l'indice che serve al tuo contratto e lo prende dalla fonte ufficiale.",
+          "All'anniversario ti propone il canone aggiornato, con l'indice, i mesi, la fonte e il giorno in cui l'ha preso. La stessa proposta la trovi fra le scadenze. Se l'indice non è ancora uscito, te lo dice, con la data in cui è atteso."
+        ],
+        "alComando": "Il canone non cambia da solo. Se decidi di applicare l'adeguamento, aggiorni il canone nel contratto e lo segni con «Ho applicato l'adeguamento». Con la cedolare secca l'aggiornamento è sospeso per legge, e Dimora non lo propone.",
+        "fonti": [
+          {
+            "titolo": "ISTAT, prezzi al consumo, indice FOI al netto dei tabacchi, media annua: +8,1% nel 2022 e +5,4% nel 2023",
+            "indirizzi": [
+              "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dicembre-2023-2/"
+            ]
+          },
+          {
+            "titolo": "ISTAT, prezzi al consumo, indice FOI al netto dei tabacchi, media annua: +0,8% nel 2024 e +1,4% nel 2025",
+            "indirizzi": [
+              "https://www.istat.it/wp-content/uploads/2026/01/CS_Prezzi-al-consumo_Def_Dic2025.pdf"
+            ]
+          },
+          {
+            "titolo": "Decreto legislativo 23/2011, articolo 3, comma 11: con la cedolare secca l’aggiornamento del canone è sospeso",
+            "indirizzi": [
+              "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nessun-vicolo-cieco",
+      "versione": "0.9.56",
+      "nomeVersione": "Dimora 0.9.56",
+      "data": "2026-11-04",
+      "dataLunga": "4 novembre 2026",
+      "titolo": "Un documento non resta mai a metà.",
+      "testo": "Un documento lo salvi anche senza una casa, e una conferma la lasci in sospeso e la riprendi dopo, con quello che avevi scritto. In ogni passo del caricamento c'è sempre una strada per andare avanti.",
+      "disegno": "documenti",
+      "video": null,
+      "articolo": null
+    },
+    {
+      "id": "bonifico-e-affitti-brevi",
+      "versione": "0.9.55",
+      "nomeVersione": "Dimora 0.9.55",
+      "data": "2026-11-02",
+      "dataLunga": "2 novembre 2026",
+      "titolo": "Bonifico parlante e affitti brevi: due regole in più.",
+      "testo": "Negli avvisi sui bonus Dimora ti spiega la ritenuta che la banca trattiene all'impresa sul bonifico parlante: l'impresa incassa un po' meno, la tua detrazione non cambia. E se hai più di 2 case in affitto breve, la scheda te lo dice: dal 2026, dalla terza, si considera un'attività d'impresa.",
+      "disegno": "bonus",
+      "video": null,
+      "articolo": null
+    },
+    {
+      "id": "condominio-unita",
+      "versione": "0.9.50",
+      "nomeVersione": "Dimora 0.9.50",
+      "data": "2026-10-27",
+      "dataLunga": "27 ottobre 2026",
+      "titolo": "Il condominio, diviso fra le tue case.",
+      "testo": "Quando il preventivo ha le rate per proprietario, Dimora le divide fra le tue case e i tuoi box secondo le quote delle unità, e per ogni casa ti dice perché la propone. Le parti della stessa rata le segni pagate insieme.",
+      "disegno": "unita",
+      "video": null,
+      "articolo": null
+    },
+    {
+      "id": "carichi-al-resto",
+      "versione": "0.9.43",
+      "nomeVersione": "Dimora 0.9.43",
+      "data": "2026-10-24",
+      "dataLunga": "24 ottobre 2026",
+      "titolo": "Carichi, al resto pensa Dimora.",
+      "testo": "Fotografi le pagine una per una o carichi un PDF: Dimora ricostruisce il documento, capisce che cos'è e ti avvisa se l'avevi già caricato.",
+      "disegno": "documenti",
+      "video": {
+        "mp4": "/novita/carichi-al-resto.mp4",
+        "locandina": "/novita/carichi-al-resto.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Un documento da più foto, i doppioni riconosciuti, ogni file al suo posto.",
+        "perche": [
+          "Il contratto è in un cassetto, di carta, e lo fotografi pagina per pagina. La bolletta arriva per mail, il preventivo del condominio è un PDF di venti pagine. Alla fine hai dieci file sparsi e una domanda: l'avevo già caricato? E questa foto, di quale documento era?",
+          "Quanti documenti della casa hai nel telefono, fra foto e allegati? E quanti sapresti ritrovare in un minuto?"
+        ],
+        "passi": [
+          "Un documento alla volta, anche da più file: fotografi le pagine una per una o aggiungi le pagine che mancano, e Dimora le mette insieme in un documento solo.",
+          "Se carichi insieme file diversi, per esempio un PDF e una foto, Dimora ti chiede se sono lo stesso documento prima di leggerli.",
+          "Se un file l'avevi già caricato, Dimora te lo dice subito: se è ancora da confermare lo riprendi o lo sostituisci, se è già archiviato lo apri. E se un pagamento sembra uguale a uno che c'è già, te lo chiede prima di contarlo due volte.",
+          "Dimora capisce di che documento si tratta, fra più di cento tipi (contratto, rogito, visura, bolletta, preventivo, polizza…), e lo mette nell'area giusta della casa giusta."
+        ],
+        "alComando": "Prima di salvare vedi sempre che cosa ha capito Dimora: il tipo, la casa, le cifre. Lo cambi con un tocco. E se un documento non vuoi farlo leggere, lo archivi così com'è.",
+        "fonti": []
+      }
+    },
+    {
+      "id": "rate-condominio",
+      "versione": "0.9.43",
+      "nomeVersione": "Dimora 0.9.43",
+      "data": "2026-10-24",
+      "dataLunga": "24 ottobre 2026",
+      "titolo": "Le rate del condominio, in ordine.",
+      "testo": "Carichi il preventivo: Dimora trova le tue rate e le mette nelle scadenze.",
+      "disegno": "condominio",
+      "video": {
+        "mp4": "/novita/rate-condominio.mp4",
+        "locandina": "/novita/rate-condominio.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Carichi il preventivo: Dimora trova le tue rate e te le ricorda.",
+        "perche": [
+          "Arriva il bilancio preventivo del condominio: venti pagine di tabelle, e da qualche parte c'è la tua riga. Dove lo salvi? E le rate, come te le ricordi? A volte ci pensa l'amministratore con un avviso, a volte no. C'è chi se le segna su un foglietto, chi le paga tutte subito per paura di dimenticarle. E a fine anno, quanto hai speso di condominio? Pochi lo sanno dire senza riaprire gli estratti conto.",
+          "Non è un problema di pochi: in Italia oltre 45 milioni di persone vivono in condominio, e i condomini registrati sono circa 1,2 milioni."
+        ],
+        "passi": [
+          "Carichi il preventivo, anche un PDF di venti pagine. Dimora lo riconosce e lo distingue dal consuntivo: il preventivo prepara le rate, il consuntivo resta fra i documenti della casa.",
+          "Il nostro motore di lettura cerca la tua riga fra tutte quelle del palazzo, anche se hai più di un appartamento, un box o una cantina, e prende le tue rate con le loro date.",
+          "Le rate finiscono nelle scadenze e te le ricordiamo. Quando le paghi, entrano nei costi della casa: a fine anno sai quanto hai speso."
+        ],
+        "alComando": "Prima di salvare vedi la riga che Dimora ha trovato e le rate che propone. Se non è la tua, la cambi con un tocco. Se il documento è fatto in un modo particolare, le rate le inserisci tu, con le righe già preparate.",
+        "fonti": [
+          {
+            "titolo": "Consiglio Nazionale del Notariato con ANACI e associazioni dei consumatori, guida «Vivere in condominio», 19 aprile 2023, oltre 45 milioni di italiani in condominio e circa 1,2 milioni di condomini registrati con il modello 770",
+            "indirizzi": [
+              "https://www.italpress.com/vivere-in-condominio-arriva-la-guida-del-notariato/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dati-restano-tuoi",
+      "versione": "0.9.40",
+      "nomeVersione": "Dimora 0.9.40",
+      "data": "2026-10-23",
+      "dataLunga": "23 ottobre 2026",
+      "titolo": "I tuoi dati restano tuoi.",
+      "testo": "Quando la prova finisce, quello che hai messo in Dimora non sparisce: puoi vederlo, scaricarlo ed esportarlo, anche senza un piano.",
+      "disegno": "dati",
+      "video": null,
+      "articolo": null
+    },
+    {
+      "id": "pacchetto-commercialista",
+      "versione": "0.9.30",
+      "nomeVersione": "Dimora 0.9.30",
+      "data": "2026-10-20",
+      "dataLunga": "20 ottobre 2026",
+      "titolo": "Al commercialista, un pacchetto pronto.",
+      "testo": "Per ogni casa e ogni anno, i documenti utili per la dichiarazione e un riepilogo in PDF e in tabella, pronti da mandare. Dimora ti dice anche quali non trova.",
+      "disegno": "pacchetto",
+      "video": {
+        "mp4": "/novita/pacchetto-commercialista.mp4",
+        "locandina": "/novita/pacchetto-commercialista.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "I documenti della casa per la dichiarazione, raccolti per te, anno per anno.",
+        "perche": [
+          "Maggio, si avvicina la dichiarazione. Il commercialista chiede: il contratto d'affitto, le ricevute dei canoni, le fatture dei lavori, i bonifici, la certificazione degli interessi del mutuo. E inizia la caccia fra mail, cassetti e cartelle del computer. Qualcosa si trova, qualcosa no, qualcosa si trova a giugno.",
+          "La precompilata aiuta: quest'anno l'Agenzia delle Entrate ci ha caricato circa 1,3 miliardi di dati. Ma solo il 41% dei 730 semplificati è stato accettato così com'era: per tutti gli altri qualcosa andava aggiunto o corretto. E i documenti della casa sono spesso proprio quelli che mancano."
+        ],
+        "passi": [
+          "Per ogni casa e ogni anno Dimora raccoglie i documenti utili per la dichiarazione fra quelli che hai caricato.",
+          "Ti dice quali non trova in Dimora, così sai cosa cercare prima e non a giugno.",
+          "Prepara un pacchetto con gli originali e un riepilogo in PDF e in tabella, pronto da mandare. Per le case in affitto calcola anche il canone dei giorni di affitto dell'anno."
+        ],
+        "alComando": "Scegli tu cosa mandare: spunti, togli, aggiungi. Dimora ricorda le tue scelte per quell'anno. Il commercialista riceve tutto in ordine e decide lui come usarlo.",
+        "fonti": [
+          {
+            "titolo": "Agenzia delle Entrate, precompilata 2025, circa 1,3 miliardi di dati",
+            "indirizzi": [
+              "https://tg24.sky.it/economia/2025/04/30/precompilata-2025-dichiarazione-redditi-730-agenzia-entrate"
+            ]
+          },
+          {
+            "titolo": "Comunicato del 25 settembre 2025, il 41% dei 730 semplificati accettato senza modifiche",
+            "indirizzi": [
+              "https://www.informazionefiscale.it/IMG/pdf/055_com._st._730_precompilato_in_dirittura_d_arrivo_25.09_2025.pdf"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "imu-calcolata",
+      "versione": "0.9.25",
+      "nomeVersione": "Dimora 0.9.25",
+      "data": "2026-10-18",
+      "dataLunga": "18 ottobre 2026",
+      "titolo": "L'IMU, calcolata.",
+      "testo": "Dimora trova le aliquote del tuo Comune e calcola acconto e saldo. Tiene conto di box, cantine e della tua quota, e calcola il saldo su quello che hai già versato. Tu controlli e paghi.",
+      "disegno": "imu",
+      "video": {
+        "mp4": "/novita/imu-calcolata.mp4",
+        "locandina": "/novita/imu-calcolata.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Sai per tempo quanto pagherai, casa per casa, e anno dopo anno vedi quanto hai speso.",
+        "perche": [
+          "Ogni anno, a giugno e a dicembre, torna la stessa domanda: quanto devo pagare di IMU per la casa al mare? E per il box? Per molti la risposta arriva solo con l'F24 del commercialista o del CAF, pochi giorni prima della scadenza. Così è difficile mettere da parte la cifra per tempo, e quasi nessuno sa dire quanto ha pagato l'anno scorso o se quest'anno paga di più.",
+          "Eppure non è una spesa piccola: per una seconda casa nei capoluoghi si pagano in media 977 euro l'anno, da 391 euro a Palermo fino a 3.499 euro a Roma. E non è un conto semplice: in Italia ci sono 7.894 Comuni e ognuno decide le sue aliquote. Fino al 2024 le combinazioni possibili erano circa 250.000; dal 2025 i Comuni scelgono fra 128 casi fissati dal Ministero dell'Economia. Più ordine, ma il conto resta da fare."
+        ],
+        "passi": [
+          "Dimora prende le aliquote dal prospetto ufficiale del tuo Comune.",
+          "Le applica alla rendita della casa, dei box e delle cantine, per la tua quota e per i mesi in cui la possiedi.",
+          "Ti mostra acconto e saldo, e li mette nelle scadenze. Se hai già pagato l'acconto, il saldo di dicembre lo calcola su quello che hai versato. Quando paghi, l'IMU entra nei costi della casa: anno dopo anno sai quanto hai speso."
+        ],
+        "alComando": "Vedi sempre da quale delibera viene l'aliquota e come è fatto il conto. Se un dato non torna lo cambi, e Dimora rifà il calcolo. Il pagamento lo fai tu, con la stima sotto gli occhi.",
+        "fonti": [
+          {
+            "titolo": "UIL, «Studio su saldo IMU 2025», costo totale annuo per una seconda casa nei capoluoghi con rendita media",
+            "indirizzi": [
+              "https://www.uil.it/documents/Uil_%20su_Imu_saldodicembre2025.pdf"
+            ]
+          },
+          {
+            "titolo": "ISTAT, numero dei Comuni al 21 febbraio 2026",
+            "indirizzi": [
+              "https://www.istat.it/it/archivio/6789"
+            ]
+          },
+          {
+            "titolo": "Decreto MEF del 6 settembre 2024, da circa 250.000 combinazioni a 128 fattispecie",
+            "indirizzi": [
+              "https://www.leggioggi.it/imu-semplificata-dal-2025-nuove-aliquote/",
+              "https://www.brocardi.it/notizie-giuridiche/riforma-2025-taglio-delle-aliquote-semplificazioni-comuni-cittadini/4538.html"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "riepilogo-lunedi",
+      "versione": "0.9.21",
+      "nomeVersione": "Dimora 0.9.21",
+      "data": "2026-10-16",
+      "dataLunga": "16 ottobre 2026",
+      "titolo": "Ogni lunedì, le scadenze della settimana.",
+      "testo": "Il lunedì Dimora ti manda una mail con le scadenze della settimana. Per una scadenza che non vuoi perdere tocchi «Ricordamelo» e scegli quando: il giorno prima, 3 giorni prima, una settimana o un mese prima. Il riepilogo lo spegni quando vuoi, in Impostazioni.",
+      "disegno": "promemoria",
+      "video": null,
+      "articolo": null
+    },
+    {
+      "id": "bonus-casa",
+      "versione": "0.9.19",
+      "nomeVersione": "Dimora 0.9.19",
+      "data": "2026-10-14",
+      "dataLunga": "14 ottobre 2026",
+      "titolo": "I bonus della casa: cosa controllare.",
+      "testo": "Quando carichi un preventivo, una fattura o un bonifico, Dimora ti dice cosa controllare per ristrutturazione, ecobonus, bonus mobili e interessi del mutuo. Decide il commercialista.",
+      "disegno": "bonus",
+      "video": {
+        "mp4": "/novita/bonus-casa.mp4",
+        "locandina": "/novita/bonus-casa.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Dal preventivo al bonifico, Dimora ti dice cosa serve per non perdere la detrazione.",
+        "perche": [
+          "Hai cambiato le finestre, la caldaia, hai comprato una cucina nuova. Sai che c'è una detrazione, ma quale? Serviva il bonifico parlante o andava bene quello normale? Bisognava mandare qualcosa all'ENEA, ed entro quando? Spesso lo si scopre dopo, quando il commercialista guarda i documenti e qualcosa non torna.",
+          "Sono domande di tanti: quest'anno nella precompilata sono arrivati 10,5 milioni di bonifici per ristrutturazioni e quasi 7,5 milioni di dati su lavori condominiali, il 32% in più dell'anno prima."
+        ],
+        "passi": [
+          "Quando carichi un preventivo, una fattura o un bonifico, Dimora lo collega alle agevolazioni che possono riguardarlo: ristrutturazione, ecobonus, bonus mobili, interessi del mutuo.",
+          "Ti dice cosa controllare, documento per documento: la causale del bonifico con numero e data della fattura, la comunicazione all'ENEA, i casi esclusi (come le caldaie a gas dal 2025).",
+          "In Home una riga ti dice quante cose restano da controllare: «Bonus della casa: 3 cose da controllare, in 2 voci.»"
+        ],
+        "alComando": "Dimora ti segnala cosa guardare, con la fonte e la data in cui la regola è stata verificata. Quale bonus spetta al tuo caso lo decide il commercialista: tu gli arrivi con i documenti giusti.",
+        "fonti": [
+          {
+            "titolo": "Agenzia delle Entrate, precompilata 2025, 10,5 milioni di bonifici per ristrutturazioni e quasi 7,5 milioni di dati su ristrutturazioni condominiali (+32%)",
+            "indirizzi": [
+              "https://tg24.sky.it/economia/2025/04/30/precompilata-2025-dichiarazione-redditi-730-agenzia-entrate"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

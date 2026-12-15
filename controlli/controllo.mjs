@@ -25,8 +25,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STORIE as TUTTE, PARTI, NOVITA_LANDING, PAGINA_NOVITA, PASSI, DATI, RACCONTI, ORDINE_NOVITA, TIPI_DOCUMENTI, TIPI_IN_FILA, ORIGINE, ISCRIZIONE, indirizzoArticolo, INDIRIZZO_NOVITA } from '../strumenti/storie.mjs';
 import { CHI_LA_USA } from '../strumenti/chi-la-usa.mjs';
-// Le storie pubblicate: una con `pubblica: false` (il canone a metà, 25/10) non ha né passo né articolo.
-const STORIE = TUTTE.filter((s) => s.pubblica !== false);
+// Le storie pubblicate (nono giro, 15/12): quelle di storie.mjs più le note di versione dell'app che storie.mjs non ha,
+// nell'ordine delle versioni. Le stesse che legge il generatore: strumenti/novita-landing.mjs.
+import { STORIE, ORDINE, APP as NOTE_APP, firmaDi, etichettaDi } from '../strumenti/novita-landing.mjs';
+import { GUIDE, SEZIONE_GUIDE } from '../strumenti/guide.mjs';
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const leggi = (f) => fs.readFileSync(path.join(RADICE, f), 'utf8');
@@ -49,7 +51,8 @@ const CSS = leggi('assets/landing.css');
 const JS = leggi('assets/landing.js');
 const ARTICOLI = Object.fromEntries(STORIE.map((s) => [s.id, esiste(`novita/${s.id}.html`) ? leggi(`novita/${s.id}.html`) : '']));
 const ELENCO = esiste('novita.html') ? leggi('novita.html') : '';
-const PAGINE = { '/': HTML, [INDIRIZZO_NOVITA]: ELENCO, ...Object.fromEntries(STORIE.map((s) => [indirizzoArticolo(s.id), ARTICOLI[s.id]])) };
+const GUIDE_HTML = Object.fromEntries(GUIDE.map((g) => [g.id, esiste(`cosa-cambia/${g.id}.html`) ? leggi(`cosa-cambia/${g.id}.html`) : '']));
+const PAGINE = { '/': HTML, [INDIRIZZO_NOVITA]: ELENCO, ...Object.fromEntries(STORIE.map((s) => [indirizzoArticolo(s.id), ARTICOLI[s.id]])), ...Object.fromEntries(GUIDE.map((g) => [SEZIONE_GUIDE.indirizzo(g.id), GUIDE_HTML[g.id]])) };
 
 /* ---------- 1. I file ---------- */
 sezione('1. I file');
@@ -182,9 +185,29 @@ verifica(!HTML.includes('class="aggiornamento') && !HTML.includes('<!--AGGIORNAM
 // La pagina di tutte le novità
 const elenco = ELENCO.slice(ELENCO.indexOf('<main'), ELENCO.indexOf('</main>'));
 verifica(/<h1[^>]*>Le novità di Dimora<\/h1>/.test(elenco) && PAGINA_NOVITA.titolo === 'Le novità di Dimora', '/novita: il titolo');
-const carteElenco = [...elenco.matchAll(/<h2 class="carta-titolo"><a href="([^"]+)">/g)].map((m) => m[1]);
-verifica(JSON.stringify(carteElenco) === JSON.stringify(ORDINE_NOVITA.map(indirizzoArticolo)) && ORDINE_NOVITA.length === STORIE.length && STORIE.every((x) => ORDINE_NOVITA.includes(x.id)), '/novita: tutti gli articoli pubblicati, dal più recente', carteElenco.join(' '));
-verifica(ORDINE_NOVITA.every((id) => elenco.includes(`data-video-carta="/assets/novita/${id}.mp4"`)), '/novita: ogni carta col suo video piccolo');
+const carteElenco = [...elenco.matchAll(/<h[23] class="carta-titolo"><a href="(\/novita\/[^"]+)">/g)].map((m) => m[1]);
+verifica(JSON.stringify(carteElenco) === JSON.stringify(ORDINE.map(indirizzoArticolo)) && ORDINE.length === STORIE.length && STORIE.every((x) => ORDINE.includes(x.id)), '/novita: tutti gli articoli pubblicati, dal più recente', carteElenco.join(' '));
+// Nono giro (15/12): le novità per aggiornamento, come le note di versione dell'app, e «Cosa cambia per chi ha casa».
+const versioniElenco = [...elenco.matchAll(/<section class="versione"[\s\S]*?<\/section>/g)].map((m) => m[0]);
+const nomiVersioni = [...new Set(NOTE_APP.map((x) => x.nomeVersione))];
+verifica(versioniElenco.length === nomiVersioni.length && nomiVersioni.every((n, i) => testo(versioniElenco[i]).includes(n)), "/novita: un blocco per aggiornamento, dal più recente, come nell'app", String(versioniElenco.length));
+verifica(NOTE_APP.every((x) => testo(elenco).includes(sp(x.titolo)) || STORIE.some((s) => s.id === x.id)), "/novita: ogni nota di versione dell'app c'è, col suo titolo");
+verifica(testo(versioniElenco[0] || '').includes(PAGINA_NOVITA.ultimo) && versioniElenco.slice(1).every((v) => !testo(v).includes(PAGINA_NOVITA.ultimo)), "/novita: «Ultimo aggiornamento» solo sul primo");
+verifica(elenco.indexOf('id="aggiornamenti"') > 0 && elenco.indexOf('id="cosa-cambia"') > elenco.indexOf('id="aggiornamenti"'), '/novita: prima gli aggiornamenti, poi «Cosa cambia per chi ha casa»');
+verifica(GUIDE.every((g) => elenco.includes(`href="${SEZIONE_GUIDE.indirizzo(g.id)}"`)), "/novita: ogni guida di «Cosa cambia» ha la sua carta");
+for (const g of GUIDE) {
+  const h = GUIDE_HTML[g.id];
+  verifica(!!h, `c'è la pagina cosa-cambia/${g.id}.html`);
+  if (!h) continue;
+  const corpo = testo(h.slice(h.indexOf('<main'), h.indexOf('</main>')));
+  const attesi = [g.titolo, g.sotto, ...g.sezioni.flatMap((x) => [x.titolo, ...x.paragrafi, x.dimora].filter(Boolean)), ...g.fonti.map((f) => f.titolo)];
+  const mancanti = attesi.filter((t) => !corpo.includes(sp(t)));
+  verifica(mancanti.length === 0, `guida ${g.id}: tutti i testi, parola per parola`, mancanti.map((m) => m.slice(0, 50)).join(' | '));
+  verifica(g.fonti.length > 0 && g.fonti.every((f) => f.indirizzi.every((u) => h.includes(`href="${u}"`))), `guida ${g.id}: ogni fonte col suo collegamento`);
+  verifica(!/ti spetta|hai diritto|risparmi/i.test(corpo), `guida ${g.id}: niente «ti spetta», «hai diritto», «risparmi»`);
+  verifica(h.includes('<!--TESTATA-->') && h.includes('<!--PIEDE-->') && h.includes(`href="${ISCRIZIONE}"`), `guida ${g.id}: testata, piè di pagina e iscrizione`);
+}
+verifica(ORDINE.every((id) => elenco.includes(`data-video-carta="/assets/novita/${id}.mp4"`)), '/novita: ogni carta col suo video piccolo');
 for (const s of STORIE) {
   const h = ARTICOLI[s.id];
   if (!h) continue;
@@ -192,12 +215,12 @@ for (const s of STORIE) {
   const a = s.articolo;
   const chiusa = a.fonti.length ? PARTI.fonti : a.senzaFonti;
   verifica(a.fonti.length > 0 || /^Senza fonti: /.test(a.senzaFonti || ''), `articolo ${s.id}: le fonti, o la riga «Senza fonti»`);
-  const attesi = [s.titolo, a.rigaSotto, PARTI.perche, ...a.perche, PARTI.passi, ...a.passi, PARTI.alComando, a.alComando, PARTI.firma, chiusa, PARTI.azione, ...a.fonti.map((f) => f.titolo)];
+  const attesi = [s.titolo, a.rigaSotto, PARTI.perche, ...a.perche, PARTI.passi, ...a.passi, PARTI.alComando, a.alComando, firmaDi(s), etichettaDi(s), chiusa, PARTI.azione, ...a.fonti.map((f) => f.titolo)];
   const mancanti = attesi.filter((t) => !corpo.includes(sp(t)));
   verifica(mancanti.length === 0, `articolo ${s.id}: tutti i testi, parola per parola`, mancanti.map((m) => m.slice(0, 50)).join(' | '));
   verifica(!/Nota interna/.test(corpo), `articolo ${s.id}: niente note interne della regia`);
   for (const f of a.fonti) for (const u of f.indirizzi) verifica(h.includes(`href="${u}"`), `articolo ${s.id}: la fonte ${new URL(u).hostname} ha il collegamento`);
-  const ordine = [a.rigaSotto, PARTI.perche, PARTI.passi, PARTI.alComando, PARTI.azione, PARTI.firma, chiusa].map((t) => corpo.indexOf(t));
+  const ordine = [a.rigaSotto, PARTI.perche, PARTI.passi, PARTI.alComando, PARTI.azione, firmaDi(s), chiusa].map((t) => corpo.indexOf(t));
   verifica(ordine.every((x, i) => i === 0 || x > ordine[i - 1]), `articolo ${s.id}: le parti nel loro ordine`);
   for (const via of ['Guarda la tua IMU', 'Prepara il pacchetto', 'Carica un preventivo', 'Carica il preventivo', 'Vai agli incassi', 'saldo stimato']) verifica(!corpo.includes(via), `articolo ${s.id}: niente «${via}» dell'app`);
   verifica(h.includes(`href="${ISCRIZIONE}"`) && h.includes('data-evento="clic_inizia_prova"'), `articolo ${s.id}: «Prova Dimora gratis» porta all'iscrizione`);
@@ -288,7 +311,7 @@ verifica(!/\bfetch\(|XMLHttpRequest|sendBeacon/.test(JS), 'lo script non chiama 
 
 /* ---------- 6. I collegamenti ---------- */
 sezione('6. I collegamenti');
-const FONTI = new Set(STORIE.flatMap((s) => s.articolo.fonti.flatMap((f) => f.indirizzi)));
+const FONTI = new Set([...STORIE, ...GUIDE.map((g) => ({ articolo: g }))].flatMap((s) => s.articolo.fonti.flatMap((f) => f.indirizzi)));
 const APP = new Set([ISCRIZIONE, 'https://app.dimorapp.com/termini', 'https://app.dimorapp.com/privacy', 'https://www.iubenda.com/privacy-policy/83662325', 'https://www.iubenda.com/privacy-policy/83662325/cookie-policy']);
 const SEZIONI = new Set([...HTML.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const [p, h] of Object.entries(PAGINE)) {
@@ -298,6 +321,8 @@ for (const [p, h] of Object.entries(PAGINE)) {
     if (u.startsWith('/#')) return !SEZIONI.has(u.slice(2));
     if (u.startsWith('#')) return !new RegExp(`\\sid="${u.slice(1)}"`).test(h);
     if (u.startsWith('/novita/')) return !STORIE.some((s) => indirizzoArticolo(s.id) === u);
+    if (u.startsWith('/cosa-cambia/')) return !GUIDE.some((g) => SEZIONE_GUIDE.indirizzo(g.id) === u);
+    if (u.startsWith(INDIRIZZO_NOVITA + '#')) return !new RegExp(`\\sid="${u.slice(INDIRIZZO_NOVITA.length + 1)}"`).test(ELENCO);
     return true;
   });
   verifica(strani.length === 0, `${p}: ogni collegamento va dove deve`, strani.join(' '));
@@ -323,7 +348,10 @@ for (const [p, h] of Object.entries(PAGINE)) {
   try { dati = JSON.parse(ld[1]); } catch { /* sotto */ }
   verifica(!!dati, `${p}: i dati strutturati si leggono`);
   if (dati && p === INDIRIZZO_NOVITA) {
-    verifica(dati['@type'] === 'CollectionPage' && dati.hasPart.length === STORIE.length && descr === PAGINA_NOVITA.descrizione, '/novita: CollectionPage con tutti gli articoli');
+    verifica(dati['@type'] === 'CollectionPage' && dati.hasPart.length === STORIE.length + GUIDE.length && descr === PAGINA_NOVITA.descrizione, '/novita: CollectionPage con tutti gli articoli');
+  } else if (dati && p.startsWith('/cosa-cambia/')) {
+    const g = GUIDE.find((x) => SEZIONE_GUIDE.indirizzo(x.id) === p);
+    verifica(dati['@type'] === 'Article' && dati.headline === g.titolo && dati.datePublished === g.pubblicata && dati.mainEntityOfPage === ORIGINE + p && dati.description === g.sotto, `${p}: Article con titolo, data, indirizzo e descrizione`);
   } else if (dati && p !== '/') {
     const s = STORIE.find((x) => indirizzoArticolo(x.id) === p);
     verifica(dati['@type'] === 'Article' && dati.headline === s.titolo && dati.datePublished === s.uscita && dati.mainEntityOfPage === ORIGINE + p, `${p}: Article con titolo, data e indirizzo`);
@@ -336,7 +364,7 @@ for (const [p, h] of Object.entries(PAGINE)) {
   }
 }
 const voci = [...leggi('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-verifica(JSON.stringify(voci) === JSON.stringify([ORIGINE + '/', ORIGINE + INDIRIZZO_NOVITA, ...STORIE.map((s) => ORIGINE + indirizzoArticolo(s.id))]), "la mappa del sito: la landing, /novita e gli articoli, e nient'altro", voci.join(' '));
+verifica(JSON.stringify(voci) === JSON.stringify([ORIGINE + '/', ORIGINE + INDIRIZZO_NOVITA, ...STORIE.map((s) => ORIGINE + indirizzoArticolo(s.id)), ...GUIDE.map((g) => ORIGINE + SEZIONE_GUIDE.indirizzo(g.id))]), "la mappa del sito: la landing, /novita, gli articoli e le guide, e nient'altro", voci.join(' '));
 const altre = fs.readdirSync(RADICE).filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'novita.html');
 verifica(altre.length === 0, "nessun'altra pagina alla radice fuori dalla mappa", altre.join(' '));
 verifica(/Sitemap: https:\/\/dimorapp\.com\/sitemap\.xml/.test(leggi('robots.txt')), 'robots.txt indica la mappa');
@@ -390,7 +418,7 @@ verifica(JS.includes("parte('sequenza'") && /<div class="dispositivi" data-seque
 verifica(/<img class="schermo-prima" data-src="\/assets\/img\/app-computer-prima\.webp"/.test(apertura) && /<img class="schermo-dopo" src="\/assets\/img\/app-computer\.webp"[^>]*fetchpriority="high"/.test(apertura) && JS.includes("prima.setAttribute('src', src);"), 'la schermata «prima» si scarica solo quando parte il ciclo; quella ferma ha la precedenza');
 verifica(JS.includes("dopo('risposte'") && JS.includes("b.setAttribute('aria-expanded', String(aperta));") && JS.includes("b.setAttribute('aria-controls', dd.id);") && JS.includes('metti(i === 0, false);') && JS.includes('var SCRITTURA = 700;') && JS.includes("elenco.setAttribute('data-apri', '');") && !/<dd[^>]*hidden/.test(risposte) && !/<button/.test(risposte), 'le risposte: nella pagina tutte aperte; con lo script la prima aperta, le altre si aprono con un pulsante (clic, tocco, tastiera) e si scrivono in 0,7 secondi');
 verifica(JS.includes('scritture.forEach(function (w) { parte(w[0], w[1]); });'), 'un giro per fotogramma in due tempi: prima le letture, poi le scritture');
-verifica(['contratto-letto', 'carta-contratto', 'canoni-mese'].every((v) => esiste(`assets/video/${v}.mp4`) && esiste(`assets/video/${v}.webp`) && fs.statSync(path.join(RADICE, `assets/video/${v}.mp4`)).size < 1024 * 1024 && HTML.includes(`data-video="/assets/video/${v}.mp4"`)), 'Se affitti: tre minivideo nuovi (sotto 1 MB), con la locandina, che partono dallo script');
+verifica(['contratto-letto', 'carta-contratto', 'canoni-mese', 'bollette'].every((v) => esiste(`assets/video/${v}.mp4`) && esiste(`assets/video/${v}.webp`) && fs.statSync(path.join(RADICE, `assets/video/${v}.mp4`)).size < 1024 * 1024 && HTML.includes(`data-video="/assets/video/${v}.mp4"`)), 'Se affitti: tre minivideo nuovi (sotto 1 MB), con la locandina, che partono dallo script');
 verifica(PASSI['affitto-chiaro'].titolo === 'Il tuo contratto, in una carta sola.' && PASSI['affitto-chiaro'].testo === 'Quando scade, entro quando dare la disdetta, regime fiscale e deposito: tutto nella scheda della casa.', 'Se affitti: la carta del contratto, parola per parola');
 verifica(PASSI.canoni.titolo === 'I canoni, mese per mese.' && PASSI.canoni.testo === "Dal contratto Dimora prepara i canoni di ogni mese. Quando arriva il bonifico confermi l'incasso con un tocco, intero o in parte, e hai tutto sotto controllo.", 'Se affitti: i canoni, parola per parola');
 
@@ -411,9 +439,12 @@ const corpoIndex = HTML.slice(HTML.indexOf('<body'));
 const pagine = [corpoIndex, ...Object.values(ARTICOLI).map((h) => h.slice(h.indexOf('<body')))];
 verifica(pagine.every((h) => !/€ \d/.test(h) && !/\d euro\b/.test(h)), 'gli importi non vanno a capo: fra «€» e la cifra (e fra la cifra ed «euro») uno spazio che non va a capo');
 verifica(DATI['imu-calcolata'].testo.includes('€\u00a0977'), "«€ 977»: il simbolo e la cifra sulla stessa riga");
-const novita = ['imu-calcolata', 'rate-condominio', 'pacchetto-commercialista', 'bonus-casa', 'carichi-al-resto'];
-verifica(novita.every((v) => ['mp4', 'jpg', 'webp'].every((e) => esiste(`assets/novita/${v}.${e}`)) && fs.statSync(path.join(RADICE, `assets/novita/${v}.mp4`)).size < 1024 * 1024), 'i cinque video delle novità, con le due locandine, sotto 1 MB');
-verifica(esiste('strumenti/video/gira-novita.mjs') && leggi('strumenti/video/gira-novita.mjs').includes("g.strokeStyle = 'rgb(206,127,51)'"), 'i video delle novità si rigirano nella veste nuova con gira-novita.mjs');
+const novita = STORIE.map((s) => s.id);
+verifica(novita.every((v) => ['mp4', 'jpg', 'webp'].every((e) => esiste(`assets/novita/${v}.${e}`)) && fs.statSync(path.join(RADICE, `assets/novita/${v}.mp4`)).size < 1024 * 1024), 'i video delle novità, con le due locandine, sotto 1 MB');
+// Nono giro (15/12): i minivideo si girano a larghezza di telefono, inquadratura intera, con gira-mini.cjs.
+const GIRA = esiste('strumenti/video/gira-mini.cjs') ? leggi('strumenti/video/gira-mini.cjs') : '';
+verifica(GIRA.includes("'#CE7F33'") || GIRA.includes('#CE7F33'), 'i minivideo si rigirano nella veste nuova con gira-mini.cjs (segni arancio)');
+verifica([...novita, 'contratto-letto', 'carta-contratto', 'canoni-mese', 'bollette'].every((v) => GIRA.includes(`'${v}'(f)`) || GIRA.includes(`async ${v}(f)`)), 'gira-mini.cjs sa girare ogni minivideo della landing');
 
 // 11. Il settimo giro (28/10): «meno animazioni» col racconto, il portatile grigio, i contatori, via Mazzini, l'avvio pigro
 sezione('11. Il settimo giro');
