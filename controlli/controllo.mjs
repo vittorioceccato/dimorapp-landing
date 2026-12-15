@@ -178,8 +178,11 @@ for (const t of ['Pensata anche per il telefono', 'App Store · in arrivo', 'Goo
 verifica(testoPagina.includes('Presto anche su App Store e Google Play. Entri con la tua mail'), 'le domande dicono ancora «Presto anche su App Store e Google Play»');
 // Ottavo giro (11/11): novità e «In arrivo» fuori dalla pagina. Restano /novita e gli articoli, dal piè di pagina.
 const testata = HTML.slice(HTML.indexOf('<!--TESTATA-->'), HTML.indexOf('<!--/TESTATA-->'));
+const apertura0 = HTML.slice(HTML.indexOf('<!--ULTIMA-NOVITA-->'), HTML.indexOf('<!--/ULTIMA-NOVITA-->'));
 verifica(!HTML.includes('id="novita"') && !HTML.includes('<!--NOVITA-->') && !HTML.includes('<!--IN-ARRIVO-->') && !HTML.includes('class="in-arrivo') && !HTML.includes('class="cresce') && !testoPagina.includes('Dimora cresce con te') && !testoPagina.includes('adeguamento ISTAT del canone, automatico'), 'nella pagina non ci sono più il blocco delle novità né «In arrivo»');
-verifica(!/Novità|novita/.test(testata) && (testata.match(/<a href="\/#prezzi">Prezzi<\/a>/g) || []).length === 2, 'il menu non ha più la voce «Novità»');
+// Nono giro (15/12, Vitto): «Novità» torna nel menu, al computer e al telefono, e la home la richiama in cima.
+verifica((testata.match(/<a href="\/novita">Novità<\/a>/g) || []).length === 2 && (testata.match(/<a href="\/#prezzi">Prezzi<\/a>/g) || []).length === 2, 'il menu ha la voce «Novità», al computer e al telefono');
+verifica(new RegExp(`<a class="ultima-novita" href="${indirizzoArticolo(ORDINE[0])}">`).test(apertura0) && testo(apertura0).includes('Novità ' + sp(STORIE.find((x) => x.id === ORDINE[0]).titolo)), "in cima alla home il richiamo dell'ultima novità, verso il suo articolo");
 verifica(!/href="\/#novita"/.test(Object.values(PAGINE).join('')), 'nessun collegamento porta più a /#novita');
 verifica(!HTML.includes('class="aggiornamento') && !HTML.includes('<!--AGGIORNAMENTI-->') && !testoPagina.includes('Gli ultimi aggiornamenti'), "la fila degli aggiornamenti non c'è più");
 // La pagina di tutte le novità

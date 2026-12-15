@@ -129,7 +129,12 @@ const CONSENSO = `<script>
 
 const piedeNovita = [...NOVITA.map((x) => `      <a href="${indirizzoArticolo(x.id)}">${esc(x.titolo)}</a>`), `      <a href="${INDIRIZZO_NOVITA}">Tutte le novità</a>`].join('\n');
 
+// Il richiamo in cima alla home (nono giro, 15/12): l'ultimo aggiornamento con un articolo, verso il suo articolo.
+const ultima = STORIE.find((x) => x.id === APP.find((a) => STORIE.some((s) => s.id === a.id))?.id) ?? NOVITA[0];
+const ultimaNovita = `      <a class="ultima-novita" href="${indirizzoArticolo(ultima.id)}"><span class="ultima-novita-etichetta">Novità</span><span class="ultima-novita-titolo">${esc(ultima.titolo)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>`;
+
 let indice = fs.readFileSync(percorso('index.html'), 'utf8');
+indice = sostituisci(indice, 'ULTIMA-NOVITA', ultimaNovita);
 indice = sostituisci(indice, 'RACCONTO-AFFITTO', racconto(RACCONTI.AFFITTO));
 indice = sostituisci(indice, 'RACCONTO-IMMOBILI', racconto(RACCONTI.IMMOBILI));
 indice = sostituisci(indice, 'TIPI', tipi);
