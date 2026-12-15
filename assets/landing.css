@@ -742,10 +742,11 @@ main p, main dd { max-width: var(--riga-max); }
 /* Le frasi sotto i piani (11/11): un blocco solo, centrato sotto i tre riquadri, piccolo e tenue. */
 .piani-note { margin-top: 24px; display: grid; gap: 4px; justify-items: center; text-align: center; font-size: var(--text-minimo); color: var(--c-secondario); }
 .piani-note p { max-width: none; }
-@media (min-width: 56rem) { .piani { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Affiancati, i blocchi dei tre riquadri stanno sulle stesse righe (11/11): se in un riquadro una riga va a capo, il
+/* Due piani dal 16/12 (niente Max): due colonne, non più larghe del testo. */
+@media (min-width: 56rem) { .piani { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
+/* Affiancati, i blocchi dei riquadri stanno sulle stesse righe (11/11): se in un riquadro una riga va a capo, il
    blocco dopo scende in tutti e tre. Con l'annuale i blocchi visibili sono sei (nome, prezzo, «oppure…», elenco,
-   frase, regalo), col mensile quattro. Dove subgrid non c'è restano le colonne di prima. */
+   frase, prezzo fondatori), col mensile quattro. Dove subgrid non c'è restano le colonne di prima. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 56rem) {
     .piani { row-gap: 12px; }
