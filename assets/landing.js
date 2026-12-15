@@ -307,6 +307,14 @@
       c.video.setAttribute('data-gira', '');
       if (c.pulsante) c.pulsante.hidden = true;
     });
+    // Un giro finito (col loop il tempo torna indietro): se accanto c'è un altro video visibile quanto questo, tocca a lui
+    // (nono giro, 15/12: due carte affiancate in /novita partono una dopo l'altra, sempre una sola alla volta).
+    c.giri = 0; c.ultimo = 0;
+    c.video.addEventListener('timeupdate', function () {
+      var t = c.video.currentTime;
+      if (t + 0.5 < c.ultimo) { c.giri++; aggiornaVideo(); }
+      c.ultimo = t;
+    });
     candidati.push(c);
   }
   function avvia(c) {
@@ -330,6 +338,8 @@
   function aggiornaVideo() {
     var scelto = null, massimo = 0;
     candidati.forEach(function (c) { var p = c.peso(); if (p > massimo) { massimo = p; scelto = c; } });
+    // Fra i video visibili quasi quanto il più visibile, quello che ha fatto meno giri.
+    if (scelto) candidati.forEach(function (c) { if (c !== scelto && c.peso() >= massimo - 0.1 && c.giri < scelto.giri) scelto = c; });
     candidati.forEach(function (c) {
       if (c === scelto && !fermi) {
         if (c.video.paused) { if (risparmio && !c.voluto) pulsante(c); else avvia(c); }

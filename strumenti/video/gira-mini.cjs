@@ -48,6 +48,18 @@ async function apri(indirizzo, pronto) {
   await dormi(1200);
   return p;
 }
+// Le scene del caricamento (scripts/novita-video/scena dell'app) hanno ancora i colori della veste vecchia scritti a mano:
+// qui si portano nella veste nuova, coi colori dell'app (nono giro, 15/12: Vitto vedeva «la grafica del vecchio sito»).
+async function vesteNuova(p) {
+  await p.addStyleTag({ content: [
+    '.bg-\\[\\#F2F5F0\\]{background:var(--c-fondo)!important}',
+    '.bg-white{background:var(--c-scheda)!important}',
+    '.border-\\[\\#CFDACE\\]{border-color:var(--c-riga)!important}',
+    '.text-\\[\\#1C3A2E\\]{color:var(--c-testo)!important}',
+    '.text-\\[\\#55655B\\]{color:var(--c-etichetta)!important}',
+  ].join('') });
+  await dormi(300);
+}
 // La barra dei comandi che al telefono resta attaccata in basso (sticky bottom-0) si porta in fondo al suo blocco:
 // nel video la pagina è fotografata tutta d'un pezzo, e la barra finirebbe sopra i campi.
 async function barraInFondo(p, testoBottone) {
@@ -348,6 +360,7 @@ const VIDEO = {
   // Carichi: tre foto diventano un documento; se l'avevi già caricato, Dimora te lo dice.
   async 'carichi-al-resto'(f) {
     const p = await apri('/auth/video-novita?scena=pagine', '[data-scena="pagine"][data-montata="si"]');
+    await vesteNuova(p);
     await p.waitForFunction(() => document.querySelectorAll('[data-inquadra="pagine"] li img').length >= 3
       && [...document.querySelectorAll('[data-inquadra="pagine"] li img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 90000 });
     await dormi(800);
@@ -358,6 +371,7 @@ const VIDEO = {
     const leggi = await rett(p, conTesto('Leggi il documento', 'button'));
     await p.close();
     const q = await apri('/auth/video-novita?scena=stesso-file', '[data-scena="stesso-file"][data-montata="si"]');
+    await vesteNuova(q);
     await q.waitForSelector('[data-domanda-stesso-file]');
     const st = await foto(q);
     const frase = await rett(q, 'document.querySelector("[data-domanda-stesso-file] p")');
