@@ -249,7 +249,9 @@ export const PASSI = {
   bollette: {
     titolo: 'Bollette e utenze, sotto controllo.',
     testo: 'Bollette, rate del condominio, polizze, mutuo e lavori. Carichi il documento, Dimora prepara le scadenze e a fine anno sai quanto ti è costata.',
-    immagine: '/assets/img/app-bolletta-computer.webp',
+    // La bolletta letta e il suo promemoria fra le scadenze (nono giro, 15/12): minivideo e la sua locandina.
+    immagine: '/assets/video/bollette.webp',
+    video: '/assets/video/bollette.mp4',
   },
 };
 
