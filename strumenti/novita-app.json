@@ -2,6 +2,18 @@
   "generato": "lib/novita.ts",
   "storie": [
     {
+      "id": "imu-in-home",
+      "versione": "0.9.62",
+      "nomeVersione": "Dimora 0.9.62",
+      "data": "2026-12-15",
+      "dataLunga": "15 dicembre 2026",
+      "titolo": "L'IMU con la cifra, anche in Home e in Scadenze.",
+      "testo": "Accanto alla rata IMU ancora senza importo trovi la stima di Dimora, con il Comune e l'anno delle aliquote. È una stima: controllala prima di pagare. Se manca un dato, Dimora te lo dice e lo inserisci nella scheda della casa.",
+      "disegno": "imu",
+      "video": null,
+      "articolo": null
+    },
+    {
       "id": "istat-automatico",
       "versione": "0.9.61",
       "nomeVersione": "Dimora 0.9.61",
