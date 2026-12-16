@@ -2,6 +2,59 @@
   "generato": "lib/novita.ts",
   "storie": [
     {
+      "id": "soldi-della-casa",
+      "versione": "0.9.67",
+      "nomeVersione": "Dimora 0.9.67",
+      "data": "2026-12-15",
+      "dataLunga": "15 dicembre 2026",
+      "titolo": "Soldi della casa, voce per voce.",
+      "testo": "Per ogni casa in affitto Dimora mostra i soldi possibili da controllare: le spese da chiedere all'inquilino, l'aggiornamento ISTAT pronto, l'IMU del canone concordato. Ogni voce ha la fonte, il periodo e le condizioni. Decidi tu, con il commercialista quando si parla di imposte.",
+      "disegno": "canone",
+      "video": {
+        "mp4": "/novita/soldi-della-casa.mp4",
+        "locandina": "/novita/soldi-della-casa.jpg"
+      },
+      "articolo": {
+        "rigaSotto": "Dimora guarda contratti, spese e IMU delle case in affitto e mostra, con la fonte, dove ci sono soldi da controllare.",
+        "perche": [
+          "Chi affitta una o due case di solito tiene i conti da solo. Le spese del condominio a carico dell'inquilino si dimenticano, l'aggiornamento ISTAT si rimanda, e con il canone concordato l'IMU si paga al 75%: non sempre lo si sa. Sono cifre piccole, ma molte tornano ogni anno.",
+          "Le regole sono scritte: gli oneri accessori nella legge sull'equo canone, l'aggiornamento nel contratto, la riduzione dell'IMU nella legge di bilancio 2020. Dimora le applica ai dati che hai già."
+        ],
+        "passi": [
+          "Dimora legge i contratti, le spese con la parte dell'inquilino e la stima dell'IMU di ogni casa in affitto.",
+          "In Home trovi un numero solo: i soldi possibili da controllare, e quanti di questi tornano ogni anno. Lo stesso numero arriva nella mail del lunedì.",
+          "Nella pagina Soldi della casa vedi le voci una per una, con la fonte, le condizioni e un’azione. Se manca un dato, Dimora lo chiede invece di contarlo zero."
+        ],
+        "alComando": "Sono possibilità, non certezze, e Dimora non cambia niente da sola. Sulle imposte Dimora mostra la regola e una stima: la scelta è tua e del tuo commercialista.",
+        "fonti": [
+          {
+            "titolo": "Legge 392/1978, articolo 9: gli oneri accessori a carico del conduttore",
+            "indirizzi": [
+              "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art9"
+            ]
+          },
+          {
+            "titolo": "Legge 392/1978, articolo 32: l'aggiornamento del canone su richiesta del locatore",
+            "indirizzi": [
+              "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art32"
+            ]
+          },
+          {
+            "titolo": "Legge 160/2019, articolo 1, comma 760: IMU al 75% per le case affittate a canone concordato",
+            "indirizzi": [
+              "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160"
+            ]
+          },
+          {
+            "titolo": "Decreto legislativo 23/2011, articolo 3: cedolare secca, aliquote e aggiornamento del canone",
+            "indirizzi": [
+              "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23~art3"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "imu-in-home",
       "versione": "0.9.62",
       "nomeVersione": "Dimora 0.9.62",

@@ -821,7 +821,10 @@ main p, main dd { max-width: var(--riga-max); }
 /* ── L'articolo ── */
 .articolo { padding: 28px 0 var(--spazio-sezione); }
 .contenitore-articolo { max-width: calc(720px + 2 * var(--margine)); }
-.contenitore-video { max-width: calc(960px + 2 * var(--margine)); margin-top: 32px; margin-bottom: 40px; }
+/* Il video dell'articolo sta nella colonna del testo (15/12: a 960 px schiacciava la pagina). */
+.contenitore-video { max-width: calc(720px + 2 * var(--margine)); margin-top: 28px; margin-bottom: 36px; }
+/* Il video è l'app al telefono ingrandita: oltre 560 px le scritte diventano più grandi del titolo. */
+.finestra-articolo { max-width: 560px; }
 .indietro { display: flex; width: fit-content; align-items: center; gap: 6px; min-height: var(--altezza-tocco); margin-bottom: 12px; font-weight: 600; font-size: var(--text-piccolo); color: var(--c-principale); text-decoration: none; }
 .indietro:hover { text-decoration: underline; }
 .articolo-titolo { margin-top: 14px; font-family: var(--font-titoli); font-weight: 600; letter-spacing: var(--spaziatura-titoli); font-size: var(--t-sezione-grande); line-height: 1.1; text-wrap: balance; }
