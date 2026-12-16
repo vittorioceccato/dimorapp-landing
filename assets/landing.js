@@ -1042,11 +1042,12 @@
 
 /* Il tocco di Natale (16/12/2026): dal 16 dicembre al 6 gennaio compresi, giorno di Roma, data-natale sull'<html> (il logo
    col cappello, in landing.css) e Dimorino col cappello di Babbo Natale e la fila di lucine in cima alla pagina: ogni immagine con data-natale-src prende quella
-   e le sue misure. Il 7 gennaio sparisce da sé. Per spegnerlo subito: NATALE_ACCESO = false. */
+   e le sue misure. Il 7 gennaio sparisce da sé. Per spegnerlo subito: NATALE_ACCESO = false (toglie anche
+   data-natale messo dallo script nella testa di index.html: l'interruttore è uno solo, questo). */
 (function () {
   'use strict';
   var NATALE_ACCESO = true, DAL = '12-16', AL = '01-06';
-  if (!NATALE_ACCESO) return;
+  if (!NATALE_ACCESO) { document.documentElement.removeAttribute('data-natale'); return; }
   var oggi;
   try { oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return; }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(oggi)) return;
