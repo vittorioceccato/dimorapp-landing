@@ -171,7 +171,9 @@ verifica(/class="disegno-grande" data-disegno[\s\S]{0,80}<svg class="casa-grande
 const apertura = HTML.slice(HTML.indexOf('class="apertura"'), HTML.indexOf('id="come"'));
 for (const t of ['Gestione di immobili e affitti', 'Le tue case e i tuoi affitti, sotto controllo.', 'Fotografi un documento: Dimora lo mette nella casa giusta, ne ricava i dati e si ricorda le scadenze. Un fascicolo per ogni casa, che si compila da solo.', 'Inizia la prova gratuita', 'Dal computer hai tutti gli immobili sotto gli occhi.', 'Dal telefono fotografi il documento e lo confermi.', 'Fai una foto o carica un PDF. Dimora compila per te.']) verifica(testo(apertura).includes(t), `apertura: «${t.slice(0, 40)}»`);
 verifica(!testo(apertura).includes('Da una foto.'), 'apertura: il titolo senza «Da una foto.»');
-for (const f of ['app-computer.webp', 'app-telefono.webp', 'foto-bolletta.webp', 'dimorino-lettura.webp']) verifica(apertura.includes(`src="/assets/img/${f}"`) && esiste(`assets/img/${f}`), `apertura: ${f}`);
+for (const f of ['app-computer.webp', 'app-telefono.webp', 'foto-bolletta.webp']) verifica(apertura.includes(`src="/assets/img/${f}"`) && esiste(`assets/img/${f}`), `apertura: ${f}`);
+// Dimorino in apertura è uno sfondo (Natale, 16/12/2026): un'immagine sola, scelta prima del disegno.
+verifica(apertura.includes('<span class="dimorino-apertura" aria-hidden="true"></span>') && CSS.includes("background: url('/assets/img/dimorino-lettura.webp')") && CSS.includes("[data-natale] .dimorino-apertura {") && esiste('assets/img/dimorino-lettura.webp') && esiste('assets/img/natale-dimorino-lettura.webp'), 'apertura: Dimorino, con la sua immagine di Natale');
 // Il telefono e gli store
 const telefono = testo(HTML.slice(HTML.indexOf('class="telefono-sezione"'), HTML.indexOf('id="prezzi"')));
 for (const t of ['Pensata anche per il telefono', 'App Store · in arrivo', 'Google Play · in arrivo', 'Presto anche su App Store e Google Play.']) verifica(telefono.includes(t), `telefono: «${t}»`);

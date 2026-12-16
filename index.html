@@ -17,6 +17,9 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   // Le animazioni si accendono qui, prima che la pagina si disegni, e solo senza «meno animazioni».
   try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vivo'); } catch (e) {}
+  // Il tocco di Natale (16/12/2026): dal 16/12 al 6/1, giorno di Roma. Qui, prima del primo disegno, così Dimorino in
+  // apertura si scarica una volta sola, già col cappello (le regole in landing.css; lo stesso controllo in landing.js).
+  try { var md = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date()).slice(5); if (md >= '12-16' || md <= '01-06') document.documentElement.setAttribute('data-natale', ''); } catch (e) {}
 </script>
 <title>Dimora: gestione di immobili e affitti, IMU e scadenze della casa</title>
 <meta name="description" content="Fotografi o carichi un documento: Dimora legge i dati e prepara le scadenze. Affitti, IMU della seconda casa, condominio e bollette in un unico posto.">
@@ -158,7 +161,7 @@
             <span class="campi-vuoti" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></span>
           </div>
         </div>
-        <img class="dimorino-apertura" src="/assets/img/dimorino-lettura.webp" alt="" width="382" height="336" decoding="async" data-natale-src="/assets/img/natale-dimorino-lettura.webp" data-natale-misure="382 364">
+        <span class="dimorino-apertura" aria-hidden="true"></span>
       </div>
       <p class="legame"><span class="bollino" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></span><span>Fai una foto o carica un PDF. <br>Dimora compila per te.</span></p>
       <p class="didascalia"><span><b>Dal computer</b> hai tutti gli immobili sotto gli occhi.</span> <span><b>Dal telefono</b> fotografi il documento e lo confermi.</span></p>

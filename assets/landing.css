@@ -224,7 +224,10 @@ main p, main dd { max-width: var(--riga-max); }
   box-shadow: var(--ombra-finestra); rotate: -7deg;
 }
 .foto-carta img { border-radius: 3px; width: 100%; }
-.dimorino-apertura { position: absolute; right: 22%; top: -2%; width: 17%; height: auto; }
+.dimorino-apertura {
+  position: absolute; right: 22%; top: -2%; width: 17%; aspect-ratio: 382 / 336;
+  background: url('/assets/img/dimorino-lettura.webp') center bottom / contain no-repeat;
+}
 .legame { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-weight: 700; font-size: var(--text-piccolo); line-height: 1.35; }
 .bollino { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-principale); color: var(--c-su-scuro); }
 .didascalia { margin-top: 14px; display: grid; gap: 4px; font-size: var(--text-piccolo); color: var(--c-secondario); }
@@ -897,3 +900,5 @@ main p, main dd { max-width: var(--riga-max); }
    ha create la regia con ChatGPT. Senza script la pagina è quella di sempre. */
 [data-natale] .marchio-segno { background: url('/assets/img/natale-logo.webp') center / contain no-repeat; border-radius: 0; }
 [data-natale] .marchio-segno svg { visibility: hidden; }
+/* Dimorino in apertura è uno sfondo: si scarica solo l'immagine della regola che vale, una volta, prima del disegno. */
+[data-natale] .dimorino-apertura { aspect-ratio: 382 / 364; top: -5%; background-image: url('/assets/img/natale-dimorino-lettura.webp'); }
