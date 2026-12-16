@@ -169,8 +169,16 @@ verifica(/class="casa-disegno" data-disegno[\s\S]{0,80}<svg class="casa-grande"/
 verifica(/class="disegno-grande" data-disegno[\s\S]{0,80}<svg class="casa-grande"/.test(HTML.slice(HTML.indexOf('id="affitti"'), HTML.indexOf('id="immobili"'))), "Se affitti: l'appartamento grande");
 // L'apertura: come la landing di prima, nella veste nuova (le schermate dell'app con dati inventati).
 const apertura = HTML.slice(HTML.indexOf('class="apertura"'), HTML.indexOf('id="come"'));
-for (const t of ['Gestione di immobili e affitti', 'Le tue case e i tuoi affitti, sotto controllo.', 'Fotografi un documento: Dimora lo mette nella casa giusta, ne ricava i dati e si ricorda le scadenze. Un fascicolo per ogni casa, che si compila da solo.', 'Inizia la prova gratuita', 'Dal computer hai tutti gli immobili sotto gli occhi.', 'Dal telefono fotografi il documento e lo confermi.', 'Fai una foto o carica un PDF. Dimora compila per te.']) verifica(testo(apertura).includes(t), `apertura: «${t.slice(0, 40)}»`);
+// 16/12/2026 (decisione di Vitto sui mock-up): il titolo resta; l'occhiello parla a chi ha casa e a chi affitta, la riga sotto
+// dice quanto si può recuperare e arriva alla dichiarazione; «case», non «immobili», nei testi a schermo.
+for (const t of ['Per chi ha casa e chi affitta', 'Le tue case e i tuoi affitti, sotto controllo.', 'Fotografi un documento: Dimora lo mette nella casa giusta, ne ricava i dati e si ricorda le scadenze. E se affitti, ti dice quanto puoi recuperare: ISTAT non applicato, spese che l\'inquilino ti deve, IMU ridotta col canone concordato. Con la fonte.', 'A primavera arrivi alla dichiarazione con tutto pronto per il commercialista.', 'Inizia la prova gratuita', 'Dal computer hai tutte le case sotto gli occhi.', 'Dal telefono fotografi il documento e lo confermi.', 'Fai una foto o carica un PDF. Dimora compila per te.']) verifica(testo(apertura).includes(t), `apertura: «${t.slice(0, 40)}»`);
 verifica(!testo(apertura).includes('Da una foto.'), 'apertura: il titolo senza «Da una foto.»');
+verifica(!/immobil/i.test(testo(apertura)), 'apertura: nessun «immobili» a schermo (16/12)');
+// Fino alla dichiarazione (16/12): in fondo a «Se affitti», con la frase che dice che cosa Dimora non fa.
+const dichiarazione = testo(HTML.slice(HTML.indexOf('id="dichiarazione"'), HTML.indexOf('id="immobili"')));
+for (const t of ['Fino alla dichiarazione', 'A primavera hai già tutto pronto.', 'Canoni dell\'anno', 'Spese e lavori', 'Mutuo e F24', 'Un pacchetto solo', 'Dimora non calcola le imposte e non ti dice che cosa ti spetta']) verifica(dichiarazione.includes(t), `dichiarazione: «${t}»`);
+verifica(HTML.indexOf('id="affitti"') < HTML.indexOf('id="dichiarazione"') && HTML.indexOf('id="dichiarazione"') < HTML.indexOf('id="immobili"'), 'dichiarazione: dentro «Se affitti»');
+verifica((HTML.slice(HTML.indexOf('<!--TESTATA-->'), HTML.indexOf('<!--/TESTATA-->')).match(/href="\/#dichiarazione"/g) ?? []).length === 2, 'dichiarazione: nella testata e nel menu del telefono');
 for (const f of ['app-computer.webp', 'app-telefono.webp', 'foto-bolletta.webp', 'dimorino-lettura.webp']) verifica(apertura.includes(`src="/assets/img/${f}"`) && esiste(`assets/img/${f}`), `apertura: ${f}`);
 // Il telefono e gli store
 const telefono = testo(HTML.slice(HTML.indexOf('class="telefono-sezione"'), HTML.indexOf('id="prezzi"')));

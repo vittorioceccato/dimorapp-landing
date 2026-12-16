@@ -553,7 +553,7 @@ main p, main dd { max-width: var(--riga-max); }
 .griglia-funzioni { margin-top: 28px; display: grid; gap: 16px; }
 .funzione { padding: 22px; background: var(--c-scheda); border: 1px solid var(--c-riga); border-radius: var(--radius-veste); box-shadow: var(--ombra-carta); }
 .funzione-icona { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--c-stato-fondo); color: var(--c-principale); margin-bottom: 14px; }
-.funzione h4 { font-size: var(--text-sezione); font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.funzione :is(h3, h4) { font-size: var(--text-sezione); font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
 .funzione p { color: var(--c-secondario); font-size: var(--text-piccolo); }
 @media (min-width: 40rem) { .griglia-funzioni { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .griglia-funzioni { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -890,3 +890,9 @@ main p, main dd { max-width: var(--riga-max); }
 .ultima-novita-etichetta { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--c-principale); color: var(--c-su-scuro); font-weight: 600; font-size: 13px; }
 .ultima-novita-titolo { min-width: 0; font-weight: 600; }
 .ultima-novita svg { flex: none; }
+
+/* FINO ALLA DICHIARAZIONE (16/12/2026): in fondo a «Se affitti», con le sue quattro schede (quattro per fila al computer). */
+.dichiarazione { margin-top: 64px; scroll-margin-top: 80px; }
+@media (min-width: 64rem) { .griglia-dichiarazione { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dichiarazione-nota { margin-top: 20px; font-size: var(--text-piccolo); color: var(--c-secondario); max-width: 62ch; }
+.apertura-dichiarazione { margin-top: 8px; font-weight: 600; color: var(--c-testo); }
