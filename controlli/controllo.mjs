@@ -169,9 +169,9 @@ verifica(/class="casa-disegno" data-disegno[\s\S]{0,80}<svg class="casa-grande"/
 verifica(/class="disegno-grande" data-disegno[\s\S]{0,80}<svg class="casa-grande"/.test(HTML.slice(HTML.indexOf('id="affitti"'), HTML.indexOf('id="immobili"'))), "Se affitti: l'appartamento grande");
 // L'apertura: come la landing di prima, nella veste nuova (le schermate dell'app con dati inventati).
 const apertura = HTML.slice(HTML.indexOf('class="apertura"'), HTML.indexOf('id="come"'));
-// 16/12/2026 (decisione di Vitto sui mock-up): il titolo resta; l'occhiello parla a chi ha casa e a chi affitta, la riga sotto
+// 16/12/2026 (decisione di Vitto, versione A): «Tutte le tue case, sotto controllo», senza occhiello; la riga sotto
 // dice quanto si può recuperare e arriva alla dichiarazione; «case», non «immobili», nei testi a schermo.
-for (const t of ['Per la tua casa, le seconde case e quelle in affitto', 'Le tue case e i tuoi affitti, sotto controllo.', 'Fotografi un documento: Dimora lo mette nella casa giusta, ne ricava i dati e si ricorda le scadenze. E se affitti, ti mostra che cosa puoi recuperare: ISTAT non applicato, spese che l\'inquilino ti deve, IMU ridotta col canone concordato. Con la fonte.', 'A primavera arrivi alla dichiarazione con tutto pronto per il commercialista.', 'Inizia la prova gratuita', 'Dal computer hai tutte le case sotto gli occhi.', 'Dal telefono fotografi il documento e lo confermi.', 'Fai una foto o carica un PDF. Dimora compila per te.']) verifica(testo(apertura).includes(t), `apertura: «${t.slice(0, 40)}»`);
+for (const t of ['Tutte le tue case, sotto controllo.', 'Fotografi un documento: Dimora lo mette nella casa giusta, ne ricava i dati e si ricorda le scadenze. E se affitti, ti mostra che cosa puoi recuperare: ISTAT non applicato, spese che l\'inquilino ti deve, IMU ridotta col canone concordato. Con la fonte.', 'A primavera arrivi alla dichiarazione con tutto pronto per il commercialista.', 'Inizia la prova gratuita', 'Dal computer hai tutte le case sotto gli occhi.', 'Dal telefono fotografi il documento e lo confermi.', 'Fai una foto o carica un PDF. Dimora compila per te.']) verifica(testo(apertura).includes(t), `apertura: «${t.slice(0, 40)}»`);
 verifica(!testo(apertura).includes('Da una foto.'), 'apertura: il titolo senza «Da una foto.»');
 verifica(!/immobil/i.test(testo(apertura)), 'apertura: nessun «immobili» a schermo (16/12)');
 // Fino alla dichiarazione (16/12): in fondo a «Se affitti», con la frase che dice che cosa Dimora non fa.
@@ -270,7 +270,7 @@ verifica(JSON.stringify(domande) === JSON.stringify(DOMANDE), 'le dieci domande 
 verifica(!/<details class="domanda" open/.test(HTML), 'le domande partono chiuse');
 /* Quarto giro (26/10): i testi del comando, parola per parola. */
 const domandeTesto = testo(HTML.slice(HTML.indexOf('id="domande"'), HTML.indexOf('</section>', HTML.indexOf('id="domande"'))));
-verifica(domandeTesto.includes("Per chi è pensata Dimora? Per chi gestisce direttamente i propri immobili, soprattutto chi ne ha più di uno: la casa in cui vive, le seconde case, quelle che affitta, quelle di famiglia. Per capire se ti è utile c'è la prova gratuita."), 'domande: «Per chi è pensata Dimora?» del quarto giro');
+verifica(domandeTesto.includes("Per chi è pensata Dimora? Per chi segue da sé le proprie case, soprattutto chi ne ha più di una. Per capire se ti è utile c'è la prova gratuita."), 'domande: «Per chi è pensata Dimora?» del quarto giro');
 verifica(domandeTesto.includes("Non basta ChatGPT? Un assistente può leggere un documento. Dimora tiene il fascicolo di ogni casa negli anni, ti avvisa da sola quando qualcosa scade e fa i conti con le regole italiane, come l'IMU del tuo Comune."), 'domande: «Non basta ChatGPT?» subito dopo');
 verifica(!/FAQPage/.test(HTML), 'le domande non sono nei dati strutturati (niente FAQ da aggiornare)');
 verifica(testo(apertura).includes('Contratti, canoni incassati e mesi che mancano') && !testoPagina.includes('incassi e pagamenti in ritardo'), 'apertura: «Contratti, canoni incassati e mesi che mancano»');
