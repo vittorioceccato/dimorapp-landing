@@ -225,7 +225,6 @@ main p, main dd { max-width: var(--riga-max); }
 }
 .foto-carta img { border-radius: 3px; width: 100%; }
 .dimorino-apertura { position: absolute; right: 22%; top: -2%; width: 17%; height: auto; }
-.dimorino-apertura img, .finale-dimorino img { display: block; width: 100%; height: auto; }
 .legame { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-weight: 700; font-size: var(--text-piccolo); line-height: 1.35; }
 .bollino { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-principale); color: var(--c-su-scuro); }
 .didascalia { margin-top: 14px; display: grid; gap: 4px; font-size: var(--text-piccolo); color: var(--c-secondario); }
@@ -802,7 +801,7 @@ main p, main dd { max-width: var(--riga-max); }
 .finale { padding: clamp(56px, 9vw, 96px) 0; }
 .finale-riquadro { display: grid; gap: 24px; align-items: center; justify-items: start; }
 .finale .titolo-sezione { color: var(--c-fondo); }
-.finale-dimorino { position: relative; width: clamp(120px, 26vw, 220px); height: auto; }
+.finale-dimorino { width: clamp(120px, 26vw, 220px); height: auto; }
 .finale-testo { display: grid; gap: 16px; justify-items: start; max-width: var(--riga-max); }
 @media (min-width: 48rem) { .finale-riquadro { grid-template-columns: auto minmax(0, 1fr); gap: 40px; } }
 
@@ -893,31 +892,8 @@ main p, main dd { max-width: var(--riga-max); }
 .ultima-novita svg { flex: none; }
 
 /* ── Il tocco di Natale (16/12/2026) ──
-   Solo dal 16/12 al 6/1, giorno di Roma: lo script mette data-natale sull'<html> (assets/landing.js, «Il tocco di
-   Natale»). Tre disegni di assets/img/natale-*.svg, decorativi e muti: il cappellino sull'angolo del segno di Dimora e
-   sul tetto di Dimorino, e una fila di lucine in cima alla pagina, nel flusso (scorre via, non copre niente). Le lucine
-   si accendono piano solo con «vivo». Senza script non c'è niente: la pagina è quella di sempre. */
-.cappello-natale {
-  display: none; position: absolute; pointer-events: none; aspect-ratio: 120 / 100;
-  background: url('/assets/img/natale-cappello.svg') center / contain no-repeat;
-}
-[data-natale] .cappello-natale { display: block; }
-.cappello-lettura { left: 37.9%; top: -12.6%; width: 36%; }
-.cappello-cartelle { left: 38.9%; top: -12.9%; width: 36%; }
-.marchio-segno { position: relative; }
-[data-natale] .marchio-segno::after {
-  content: ''; position: absolute; left: -14px; top: -18px; width: 33px; aspect-ratio: 120 / 100; rotate: -24deg; pointer-events: none;
-  background: url('/assets/img/natale-cappello.svg') center / contain no-repeat;
-}
-.lucine-natale {
-  display: block; position: relative; height: 22px; pointer-events: none;
-  background: url('/assets/img/natale-lucine.svg') left top / 112px 22px repeat-x;
-}
-.lucine-natale::before, .lucine-natale::after {
-  content: ''; position: absolute; inset: 0;
-  background: url('/assets/img/natale-lucine-a.svg') left top / 112px 22px repeat-x;
-}
-.lucine-natale::after { background-image: url('/assets/img/natale-lucine-b.svg'); }
-.vivo .lucine-natale::before { animation: natale-luce 3s ease-in-out infinite alternate; }
-.vivo .lucine-natale::after { animation: natale-luce 3s ease-in-out -1.5s infinite alternate; }
-@keyframes natale-luce { from { opacity: 1; } to { opacity: .6; } }
+   Solo dal 16/12 al 6/1, giorno di Roma: lo script mette data-natale sull'<html> e passa Dimorino alla posa col cappello
+   di Babbo Natale (assets/landing.js, «Il tocco di Natale»). Qui il logo col cappello al posto del segno. Le immagini le
+   ha create la regia con ChatGPT. Senza script la pagina è quella di sempre. */
+[data-natale] .marchio-segno { background: url('/assets/img/natale-logo.webp') center / contain no-repeat; border-radius: 0; }
+[data-natale] .marchio-segno svg { visibility: hidden; }

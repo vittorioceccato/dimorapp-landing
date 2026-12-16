@@ -1040,9 +1040,9 @@
   });
 })();
 
-/* Il tocco di Natale (16/12/2026): dal 16 dicembre al 6 gennaio compresi, giorno di Roma, data-natale sull'<html> e la
-   fila di lucine in cima alla pagina (le regole stanno in landing.css, «Il tocco di Natale»). Il 7 gennaio sparisce da
-   sé. Per spegnerlo subito: NATALE_ACCESO = false. */
+/* Il tocco di Natale (16/12/2026): dal 16 dicembre al 6 gennaio compresi, giorno di Roma, data-natale sull'<html> (il logo
+   col cappello, in landing.css) e Dimorino col cappello di Babbo Natale: ogni immagine con data-natale-src prende quella
+   e le sue misure. Il 7 gennaio sparisce da sé. Per spegnerlo subito: NATALE_ACCESO = false. */
 (function () {
   'use strict';
   var NATALE_ACCESO = true, DAL = '12-16', AL = '01-06';
@@ -1053,8 +1053,10 @@
   var md = oggi.slice(5);
   if (md < DAL && md > AL) return;
   document.documentElement.setAttribute('data-natale', '');
-  var lucine = document.createElement('span');
-  lucine.className = 'lucine-natale';
-  lucine.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(lucine, document.body.firstChild);
+  document.querySelectorAll('img[data-natale-src]').forEach(function (img) {
+    var misure = (img.getAttribute('data-natale-misure') || '').split(' ');
+    if (misure.length === 2) { img.width = Number(misure[0]); img.height = Number(misure[1]); }
+    img.src = img.getAttribute('data-natale-src');
+  });
 })();
+
