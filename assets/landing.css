@@ -902,3 +902,11 @@ main p, main dd { max-width: var(--riga-max); }
 [data-natale] .marchio-segno svg { visibility: hidden; }
 /* Dimorino in apertura è uno sfondo: si scarica solo l'immagine della regola che vale, una volta, prima del disegno. */
 [data-natale] .dimorino-apertura { aspect-ratio: 382 / 364; top: -5%; background-image: url('/assets/img/natale-dimorino-lettura.webp'); }
+/* Le lucine in cima alla pagina (le mette lo script), nel flusso: scorrono via e non coprono niente. Si accendono piano
+   solo con «vivo». */
+.lucine-natale { display: block; position: relative; height: 30px; margin-bottom: -6px; pointer-events: none; background: url('/assets/img/natale-lucine.svg') left top / 120px 30px repeat-x; }
+.lucine-natale::before, .lucine-natale::after { content: ''; position: absolute; inset: 0; background: url('/assets/img/natale-lucine-a.svg') left top / 120px 30px repeat-x; }
+.lucine-natale::after { background-image: url('/assets/img/natale-lucine-b.svg'); }
+.vivo .lucine-natale::before { animation: natale-luce 4s ease-in-out infinite alternate; }
+.vivo .lucine-natale::after { animation: natale-luce 4s ease-in-out -2s infinite alternate; }
+@keyframes natale-luce { from { opacity: 1; } to { opacity: .55; } }
