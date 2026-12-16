@@ -118,7 +118,7 @@ verifica(HTML.indexOf('class="telefono-sezione"') > HTML.indexOf('id="storia"') 
 const testoPagina = testo(HTML);
 verifica(!HTML.includes('id="numeri"') && !testoPagina.includes('Non sono conti da fare a mente'), "la sezione dei numeri non c'è più");
 for (const via of ['Se hai una seconda casa', 'Ogni mese, qualcosa in meno', 'Ottobre 2026', 'Ci stiamo lavorando', 'Il canone, anche quando arriva a metà', 'Decide il commercialista', "L'affitto, dal contratto alla disdetta", 'più di 130', 'Più di 130']) verifica(!testoPagina.includes(via), `nella pagina non c'è più «${via}»`);
-verifica(testoPagina.includes('Per ogni immobile che hai') && testoPagina.includes('Se affitti una casa'), 'i titoli delle due sezioni');
+verifica(testoPagina.includes('Per ogni casa che hai') && testoPagina.includes('Se affitti una casa'), 'i titoli delle due sezioni');
 // I racconti
 const racconti = {
   AFFITTO: HTML.slice(HTML.indexOf('<!--RACCONTO-AFFITTO-->'), HTML.indexOf('<!--/RACCONTO-AFFITTO-->')),
