@@ -246,7 +246,7 @@ const PIANI = {
   // Casa (16/12 sera): una casa, solo annuale, niente fondatori, e dice che cosa non comprende.
   const i = HTML.indexOf('data-piano="Casa"');
   const scheda = testo(HTML.slice(i, HTML.indexOf('</article>', i)));
-  for (const t of ['29 €', '1 casa', '2 GB di archivio', 'Solo annuale.', "Senza contratti d'affitto, incassi, ISTAT e Soldi della casa."]) verifica(scheda.includes(t), `Casa: «${t}»`);
+  for (const t of ['29 €', '1 casa', '2 GB di archivio', 'Solo annuale.', 'Per seguire la tua casa: documenti, scadenze, IMU e spese in un posto solo.']) verifica(scheda.includes(t), `Casa: «${t}»`);
   verifica(!/fondatori|al mese/.test(scheda), 'Casa: niente prezzo fondatori né mensile');
   const j = HTML.indexOf('data-piano-oltre');
   verifica(j > i && HTML.slice(j, HTML.indexOf('</article>', j)).includes('href="mailto:assistenza@dimorapp.com"'), '«Più di 15 case»: la scheda porta alla mail dell assistenza');
@@ -557,7 +557,7 @@ verifica(testo(apertura).includes('14 giorni gratis, senza carta.') && !testo(ap
 const quante = (t) => testoPagina.split(t).length - 1;
 verifica(quante('Più di 120 tipi') === 2 && testo(numero).includes('Più di 120 tipi') && testo(HTML.slice(HTML.indexOf('id="domande"'))).includes('Più di 120 tipi di documenti della casa: bollette'), 'i 120 tipi si dicono due volte: nella sezione del numero e nella domanda «Quali documenti legge?»', String(quante('Più di 120 tipi')));
 verifica(quante('aliquote ufficiali del tuo Comune') === 0 && testo(fascicolo).includes('IMU, condominio, polizze, rinnovi: le tiene in ordine') && testo(fascicolo).includes("Spese e documenti dell'anno, pronti da consegnare.") && quante('riepilogo in CSV e PDF, originali in un file ZIP') === 1, "nelle funzioni l'IMU resta una parola dell'elenco e il commercialista una riga; il pacchetto per esteso solo in «Se affitti»");
-verifica(/<article class="piano piano-evidenza" data-piano="Dimora">\n        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per chi affitta<\/span><\/h4>/.test(HTML) && (HTML.match(/piano-evidenza/g) || []).length === 1 && CSS.includes('.piano-evidenza { border: 2px solid var(--c-principale); padding: 23px; }') && !HTML.includes('piano-lettura') && !/\d[\d.]* letture/.test(testo(HTML.slice(HTML.indexOf('id="prezzi"'), HTML.indexOf('id="sicurezza"')))), 'i prezzi: «Dimora» in evidenza (bordo verde, «Per chi affitta»); nessun numero di letture sulle schede');
+verifica(/<article class="piano piano-evidenza" data-piano="Dimora">\n        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per più case<\/span><\/h4>/.test(HTML) && (HTML.match(/piano-evidenza/g) || []).length === 1 && CSS.includes('.piano-evidenza { border: 2px solid var(--c-principale); padding: 23px; }') && !HTML.includes('piano-lettura') && !/\d[\d.]* letture/.test(testo(HTML.slice(HTML.indexOf('id="prezzi"'), HTML.indexOf('id="sicurezza"')))), 'i prezzi: «Dimora» in evidenza (bordo verde, «Per più case»); nessun numero di letture sulle schede');
 // Le letture (16/12 sera): il numero sta nella domanda sulla lettura, coi numeri di lib/piani.ts dell'app.
 verifica(testo(faqLetture).includes("la prova ne comprende 100, Casa 300 all'anno, Dimora 1.200 all'anno (100 al mese col mensile), Plus 3.000 all'anno (250 al mese)") && testo(faqLetture).includes('il documento si salva comunque'), 'la domanda sulla lettura dice le letture di ogni piano, e che al limite il documento si salva');
 // «Chi la usa»

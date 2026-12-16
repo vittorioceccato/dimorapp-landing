@@ -746,8 +746,6 @@ main p, main dd { max-width: var(--riga-max); }
 @media (min-width: 56rem) { .piani { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 72rem) { .piani { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* Casa: che cosa non comprende, in grigio (come le righe spente del mock-up). Col mensile si nasconde con il prezzo fondatori. */
-.piano-escluso { font-size: var(--text-minimo); color: var(--c-secondario); padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--c-riga); }
-[data-periodo='mese'] .piano-escluso { display: none; }
 .piano-oltre { background: var(--c-contro); box-shadow: none; }
 /* Al telefono, una scheda sotto l'altra, Dimora per prima (mock-up del 16/12). */
 @media (max-width: 55.99rem) { .piano-evidenza { order: -1; } }
