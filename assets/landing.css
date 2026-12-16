@@ -742,8 +742,16 @@ main p, main dd { max-width: var(--riga-max); }
 /* Le frasi sotto i piani (11/11): un blocco solo, centrato sotto i tre riquadri, piccolo e tenue. */
 .piani-note { margin-top: 24px; display: grid; gap: 4px; justify-items: center; text-align: center; font-size: var(--text-minimo); color: var(--c-secondario); }
 .piani-note p { max-width: none; }
-/* Due piani dal 16/12 (niente Max): due colonne, non più larghe del testo. */
-@media (min-width: 56rem) { .piani { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
+/* Tre piani e «Più di 15 case» dal 16/12 sera: due colonne al tablet, quattro in fila al computer. */
+@media (min-width: 56rem) { .piani { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .piani { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Casa: che cosa non comprende, in grigio (come le righe spente del mock-up). Col mensile si nasconde con il prezzo fondatori. */
+.piano-escluso { font-size: var(--text-minimo); color: var(--c-secondario); padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--c-riga); }
+[data-periodo='mese'] .piano-escluso { display: none; }
+.piano-oltre { background: var(--c-contro); box-shadow: none; }
+/* Al telefono, una scheda sotto l'altra, Dimora per prima (mock-up del 16/12). */
+@media (max-width: 55.99rem) { .piano-evidenza { order: -1; } }
+.piano-scrivici { border-color: var(--c-riga); justify-self: start; align-self: start; width: fit-content; }
 /* Affiancati, i blocchi dei riquadri stanno sulle stesse righe (11/11): se in un riquadro una riga va a capo, il
    blocco dopo scende in tutti e tre. Con l'annuale i blocchi visibili sono sei (nome, prezzo, «oppure…», elenco,
    frase, prezzo fondatori), col mensile quattro. Dove subgrid non c'è restano le colonne di prima. */

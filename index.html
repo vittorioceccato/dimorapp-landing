@@ -483,8 +483,9 @@
   </div>
 </section>
 
-<!-- 8a. PREZZI (listino del 12/12, prova di 14 giorni: pagamenti del 16/12). Le quantità sono quelle di lib/piani.ts
-     dell'app; il numero delle letture non si scrive (tetto d'uso nascosto, scelta del 15/12). -->
+<!-- 8a. PREZZI (piani del 16/12 sera, «vai» di Vitto: Casa, Dimora, Plus, oltre 15 case «Scrivici»; prova di 14 giorni).
+     Le quantità sono quelle di lib/piani.ts dell'app. Sulle schede la lettura è «inclusa»: il numero delle letture
+     sta solo nella domanda frequente sulla lettura (e nei Termini dell'app). -->
 <section class="sezione prezzi" id="prezzi" data-prezzi>
   <div class="contenitore">
     <div class="sezione-testa">
@@ -493,44 +494,57 @@
     <div class="prova">
       <div>
         <h3 class="prova-titolo">La prova gratuita</h3>
-        <p class="prova-desc">14 giorni con tutte le funzioni, fino a 10 case. La lettura dei documenti con l'AI è inclusa. Non ti chiediamo la carta.</p>
+        <p class="prova-desc">14 giorni con tutte le funzioni, fino a 15 case. La lettura dei documenti con l'AI è inclusa. Non ti chiediamo la carta.</p>
       </div>
       <a class="btn btn-principale" href="https://app.dimorapp.com/login" data-evento="clic_inizia_prova" data-posizione="prezzi">Inizia la prova gratuita</a>
     </div>
     <div class="piani-testa">
       <h3 id="piani-titolo">I piani</h3>
-      <p>Tutte le funzioni sono in ogni piano, e la lettura dei documenti con l'AI è inclusa. Cambiano le case e lo spazio.</p>
+      <p>In ogni piano la lettura dei documenti con l'AI è inclusa. Casa è per la casa dove vivi; Dimora e Plus hanno tutte le funzioni e cambiano solo le case.</p>
     </div>
     <!-- L'interruttore compare solo con lo script, che scrive data-periodo sulla sezione. Senza script le schede
-         mostrano i due prezzi insieme. -->
+         mostrano i due prezzi insieme. Casa ha solo l'annuale. -->
     <div class="interruttore" role="group" aria-labelledby="piani-titolo">
-      <button class="interruttore-voce" type="button" data-periodo-scelta="anno" aria-pressed="true">Annuale <span class="interruttore-nota">(risparmi fino al 28%)</span></button>
+      <button class="interruttore-voce" type="button" data-periodo-scelta="anno" aria-pressed="true">Annuale <span class="interruttore-nota">(risparmi fino al 26%)</span></button>
       <button class="interruttore-voce" type="button" data-periodo-scelta="mese" aria-pressed="false">Mensile</button>
     </div>
     <div class="piani">
-      <article class="piano piano-evidenza" data-piano="Dimora">
-        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per iniziare</span></h4>
-        <div class="piano-prezzo piano-prezzo-anno"><span class="piano-cifra">59&nbsp;€</span><span class="piano-periodo">l'anno, in un'unica soluzione</span></div>
-        <div class="piano-prezzo piano-prezzo-mese"><span class="piano-cifra">6,90&nbsp;€</span><span class="piano-periodo">al mese</span></div>
-        <span class="piano-mese"><span class="piano-oppure">oppure 6,90&nbsp;€ al mese. </span><span class="piano-risparmio">Con l'annuale risparmi 23,80&nbsp;€.</span></span>
-        <ul class="piano-dotazione"><li>Fino a 3 case</li><li>5 GB di archivio</li></ul>
-        <p class="piano-desc">Per la tua casa e una o due seconde case, anche in affitto.</p>
-        <p class="piano-regalo">Prezzo fondatori: 49&nbsp;€ l'anno invece di 59&nbsp;€, per i primi 50 abbonati.</p>
+      <article class="piano" data-piano="Casa">
+        <h4 class="piano-nome">Casa</h4>
+        <div class="piano-prezzo piano-prezzo-anno"><span class="piano-cifra">29&nbsp;€</span><span class="piano-periodo">l'anno, in un'unica soluzione</span></div>
+        <div class="piano-prezzo piano-prezzo-mese"><span class="piano-cifra">29&nbsp;€</span><span class="piano-periodo">l'anno, solo annuale</span></div>
+        <span class="piano-mese">Solo annuale.</span>
+        <ul class="piano-dotazione"><li>1 casa</li><li>2 GB di archivio</li></ul>
+        <p class="piano-desc">Una casa, in ordine: documenti letti da Dimora, scadenze e promemoria, IMU calcolata, documenti per la dichiarazione.</p>
+        <p class="piano-escluso">Senza contratti d'affitto, incassi, ISTAT e Soldi della casa.</p>
       </article>
-      <article class="piano" data-piano="Dimora Plus">
-        <h4 class="piano-nome">Dimora Plus</h4>
-        <div class="piano-prezzo piano-prezzo-anno"><span class="piano-cifra">119&nbsp;€</span><span class="piano-periodo">l'anno, in un'unica soluzione</span></div>
-        <div class="piano-prezzo piano-prezzo-mese"><span class="piano-cifra">12,90&nbsp;€</span><span class="piano-periodo">al mese</span></div>
-        <span class="piano-mese"><span class="piano-oppure">oppure 12,90&nbsp;€ al mese. </span><span class="piano-risparmio">Con l'annuale risparmi 35,80&nbsp;€.</span></span>
-        <ul class="piano-dotazione"><li>Fino a 10 case</li><li>10 GB di archivio</li></ul>
-        <p class="piano-desc">Per chi affitta più case e ha contratti, inquilini e scadenze da seguire.</p>
-        <p class="piano-regalo">Prezzo fondatori: 99&nbsp;€ l'anno invece di 119&nbsp;€, per i primi 50 abbonati.</p>
+      <article class="piano piano-evidenza" data-piano="Dimora">
+        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per chi affitta</span></h4>
+        <div class="piano-prezzo piano-prezzo-anno"><span class="piano-cifra">79&nbsp;€</span><span class="piano-periodo">l'anno, in un'unica soluzione</span></div>
+        <div class="piano-prezzo piano-prezzo-mese"><span class="piano-cifra">8,90&nbsp;€</span><span class="piano-periodo">al mese</span></div>
+        <span class="piano-mese"><span class="piano-oppure">oppure 8,90&nbsp;€ al mese. </span><span class="piano-risparmio">Con l'annuale risparmi 27,80&nbsp;€.</span></span>
+        <ul class="piano-dotazione"><li>Fino a 5 case, compresa quella dove vivi</li><li>5 GB di archivio</li></ul>
+        <p class="piano-desc">Tutto di Casa, più contratti, incassi e ricevute, ISTAT e spese dell'inquilino, Soldi della casa.</p>
+        <p class="piano-regalo">Prezzo fondatori: 59&nbsp;€ l'anno invece di 79&nbsp;€, per i primi 50 abbonati.</p>
+      </article>
+      <article class="piano" data-piano="Plus">
+        <h4 class="piano-nome">Plus</h4>
+        <div class="piano-prezzo piano-prezzo-anno"><span class="piano-cifra">149&nbsp;€</span><span class="piano-periodo">l'anno, in un'unica soluzione</span></div>
+        <div class="piano-prezzo piano-prezzo-mese"><span class="piano-cifra">15,90&nbsp;€</span><span class="piano-periodo">al mese</span></div>
+        <span class="piano-mese"><span class="piano-oppure">oppure 15,90&nbsp;€ al mese. </span><span class="piano-risparmio">Con l'annuale risparmi 41,80&nbsp;€.</span></span>
+        <ul class="piano-dotazione"><li>Fino a 15 case</li><li>10 GB di archivio</li></ul>
+        <p class="piano-desc">Per chi vive di affitti: tutto di Dimora, con più case.</p>
+        <p class="piano-regalo">Prezzo fondatori: 119&nbsp;€ l'anno invece di 149&nbsp;€, per i primi 50 abbonati.</p>
+      </article>
+      <article class="piano piano-oltre" data-piano-oltre>
+        <h4 class="piano-nome">Più di 15 case</h4>
+        <p class="piano-desc">Scrivici e prepariamo una proposta.</p>
+        <a class="btn btn-chiaro piano-scrivici" href="mailto:assistenza@dimorapp.com">Scrivici</a>
       </article>
     </div>
     <div class="piani-note">
-      <p>Il prezzo fondatori vale solo con l'annuale e resta lo stesso per 2 anni.</p>
-      <p>Alla fine della prova scegli tu se abbonarti. L'abbonamento si rinnova da solo e lo disdici quando vuoi.</p>
-      <p>Hai più di 10 case? Scrivici e troviamo la soluzione giusta.</p>
+      <p>Il prezzo fondatori vale solo con l'annuale di Dimora e Plus e resta lo stesso per 2 anni.</p>
+      <p>Prezzi IVA inclusa. Alla fine della prova scegli tu se abbonarti. L'abbonamento si rinnova da solo e lo disdici quando vuoi.</p>
     </div>
   </div>
 </section>
@@ -562,8 +576,8 @@
       <details class="domanda"><summary><h3>Per chi è pensata Dimora?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Per chi gestisce direttamente i propri immobili, soprattutto chi ne ha più di uno: la casa in cui vive, le seconde case, quelle che affitta, quelle di famiglia. Per capire se ti è utile c'è la prova gratuita.</p></details>
       <details class="domanda"><summary><h3>Non basta ChatGPT?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Un assistente può leggere un documento. Dimora tiene il fascicolo di ogni casa negli anni, ti avvisa da sola quando qualcosa scade e fa i conti con le regole italiane, come l'IMU del tuo Comune.</p></details>
       <details class="domanda"><summary><h3>Che cosa succede alla fine della prova?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Nessun addebito: la carta non te la chiediamo. Se non scegli un piano, il tuo account resta in sola consultazione: vedi, scarichi ed esporti tutto quello che hai caricato. Quando scegli un piano riprendi da dove eri.</p></details>
-      <details class="domanda"><summary><h3>Quanto costa dopo la prova?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Da 59&nbsp;€ l'anno o 6,90&nbsp;€ al mese. Tutte le funzioni sono in ogni piano: cambiano le case e lo spazio. I due piani sono nella sezione Prezzi, e senza una tua scelta non c'è nessun addebito. L'abbonamento si rinnova da solo e lo disdici quando vuoi. Se hai più di 10 case, scrivici.</p></details>
-      <details class="domanda"><summary><h3>Come funziona la lettura dei documenti?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Quando carichi un documento, Dimora lo legge e ti propone dati e scadenze: tu controlli e confermi. La lettura è inclusa nella prova e in ogni piano. Puoi anche archiviare un documento senza lettura o inserire i dati a mano.</p></details>
+      <details class="domanda"><summary><h3>Quanto costa dopo la prova?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Casa costa 29&nbsp;€ l'anno, per la casa dove vivi. Se affitti, Dimora costa 79&nbsp;€ l'anno o 8,90&nbsp;€ al mese, fino a 5 case; Plus 149&nbsp;€ l'anno o 15,90&nbsp;€ al mese, fino a 15 case. Senza una tua scelta non c'è nessun addebito. L'abbonamento si rinnova da solo e lo disdici quando vuoi. Se hai più di 15 case, scrivici.</p></details>
+      <details class="domanda"><summary><h3>Come funziona la lettura dei documenti?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Quando carichi un documento, Dimora lo legge e ti propone dati e scadenze: tu controlli e confermi. La lettura è inclusa nella prova e in ogni piano. Una lettura vale un documento fino a 10 pagine: la prova ne comprende 100, Casa 300 all'anno, Dimora 1.200 all'anno (100 al mese col mensile), Plus 3.000 all'anno (250 al mese). Quando ti avvicini al limite Dimora te lo dice; se lo raggiungi, il documento si salva comunque e i dati puoi scriverli a mano. Puoi anche archiviare un documento senza lettura.</p></details>
       <details class="domanda"><summary><h3>Quali documenti legge?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Più di 120 tipi di documenti della casa: bollette, contratti d'affitto, preventivi e bilanci del condominio, F24, polizze, rogiti, conferme di prenotazione e molti altri, in foto, PDF, Word, Excel o CSV. Se un documento non lo riconosce, lo archivi lo stesso e compili a mano.</p></details>
       <details class="domanda"><summary><h3>Quanto può essere lungo un documento?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>Dimora legge fino a 30 pagine scansionate o fotografate per documento; un PDF con il testo anche di più. Se il documento è più lungo, prima della lettura ti avvisa che alcune pagine potrebbero restare fuori, e alla fine ti dice quante ne ha lette.</p></details>
       <details class="domanda"><summary><h3>I miei documenti sono al sicuro?</h3><span class="domanda-segno" aria-hidden="true"></span></summary><p>I tuoi documenti sono conservati in un archivio privato e cifrato, accessibile dal tuo account. Puoi scaricarli o eliminarli quando vuoi.</p><p>La lettura AI ti aiuta a organizzare dati e scadenze, senza usare i documenti per addestrare modelli. Se preferisci, puoi archiviarli anche senza lettura automatica.</p><p>Per conoscere come trattiamo e proteggiamo i tuoi dati, leggi l'<a href="https://app.dimorapp.com/privacy">informativa sulla privacy</a>.</p></details>
