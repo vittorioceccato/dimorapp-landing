@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" fill="none" stroke="#27302A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .a { animation: luce 2s ease-in-out infinite; }
+  .b { animation: luce 2s ease-in-out -1s infinite; }
+  @keyframes luce { 0%,40% { opacity: 1; } 55%,85% { opacity: .3; } 100% { opacity: 1; } }
+}
+</style>
+<!-- Le lucine sull'albero del cortile -->
+<path d="M164.5 60.5q9.5 4 19 -1.5M164 68.5q10 4.5 20 -1" stroke="#27302A" stroke-width=".8"/>
+<g stroke="none">
+  <circle class="a" cx="166.5" cy="61.6" r="1.4" fill="#C8352B"/><circle class="b" cx="171" cy="63.2" r="1.4" fill="#E8B23A"/>
+  <circle class="a" cx="176" cy="63.3" r="1.4" fill="#2F7A4A"/><circle class="b" cx="181" cy="61.3" r="1.4" fill="#3F7FD0"/>
+  <circle class="b" cx="166.5" cy="69.9" r="1.4" fill="#3F7FD0"/><circle class="a" cx="171.5" cy="71.4" r="1.4" fill="#C8352B"/>
+  <circle class="b" cx="177" cy="71.3" r="1.4" fill="#E8B23A"/><circle class="a" cx="182" cy="69.3" r="1.4" fill="#2F7A4A"/>
+</g>
+<!-- Babbo Natale affacciato alla finestra in alto a destra -->
+<rect x="127.2" y="37.2" width="9.6" height="8.6" fill="#F6C463" fill-opacity=".55" stroke="none"/>
+<circle cx="132" cy="42.6" r="2.4" fill="#F2C9A5" stroke="none"/>
+<path d="M128.6 43.2q3.4 5.6 6.8 0z" fill="#FFFDF8" stroke="none"/>
+<path d="M128.8 41.2q1.6-5.4 4.6-3.6l2.2 2.4-1.2 1.2z" fill="#B3261E" stroke="none"/>
+<path d="M128.6 41.6h6.8" stroke="#FFFDF8" stroke-width="1.5"/>
+<circle cx="135.4" cy="39.6" r="1" fill="#FFFDF8" stroke="none"/>
+<circle cx="131" cy="42.4" r=".35" fill="#27302A" stroke="none"/><circle cx="133" cy="42.4" r=".35" fill="#27302A" stroke="none"/>
+<!-- L'albero dietro la finestra di sinistra in mezzo -->
+<rect x="81.2" y="57.2" width="9.6" height="8.6" fill="#F6C463" fill-opacity=".55" stroke="none"/>
+<path d="M86 58.4l-3.2 5.8h6.4z" fill="#2F7A4A" stroke="#2F7A4A" stroke-width="1"/>
+<circle cx="86" cy="58" r=".8" fill="#E8B23A" stroke="none"/>
+<!-- La ghirlanda sulla porta -->
+<circle cx="109" cy="81.5" r="2.4" stroke="#2F7A4A" stroke-width="1.5"/>
+</svg>

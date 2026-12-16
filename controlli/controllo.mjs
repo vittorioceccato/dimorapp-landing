@@ -174,6 +174,7 @@ verifica(!testo(apertura).includes('Da una foto.'), 'apertura: il titolo senza �
 for (const f of ['app-computer.webp', 'app-telefono.webp', 'foto-bolletta.webp']) verifica(apertura.includes(`src="/assets/img/${f}"`) && esiste(`assets/img/${f}`), `apertura: ${f}`);
 // Dimorino in apertura è uno sfondo (Natale, 16/12/2026): un'immagine sola, scelta prima del disegno.
 verifica(apertura.includes('<span class="dimorino-apertura" aria-hidden="true"></span>') && CSS.includes("background: url('/assets/img/dimorino-lettura.webp')") && CSS.includes("[data-natale] .dimorino-apertura {") && esiste('assets/img/dimorino-lettura.webp') && esiste('assets/img/natale-dimorino-lettura.webp'), 'apertura: Dimorino, con la sua immagine di Natale');
+verifica(esiste('assets/img/natale-casa.svg') && esiste('assets/img/natale-palazzo.svg') && CSS.includes("[data-natale] .casa-disegno::after") && CSS.includes("url('/assets/img/natale-palazzo.svg')") && !/(^|\n)\.(casa-disegno|disegno-grande)::after/.test(CSS), 'Natale: le chicche nei disegni delle case, solo con data-natale');
 // Il telefono e gli store
 const telefono = testo(HTML.slice(HTML.indexOf('class="telefono-sezione"'), HTML.indexOf('id="prezzi"')));
 for (const t of ['Pensata anche per il telefono', 'App Store · in arrivo', 'Google Play · in arrivo', 'Presto anche su App Store e Google Play.']) verifica(telefono.includes(t), `telefono: «${t}»`);

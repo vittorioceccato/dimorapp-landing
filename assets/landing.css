@@ -918,3 +918,19 @@ main p, main dd { max-width: var(--riga-max); }
 .vivo .lucine-natale::before { animation: natale-luce 2s ease-in-out infinite; }
 .vivo .lucine-natale::after { animation: natale-luce 2s ease-in-out -1s infinite; }
 @keyframes natale-luce { 0%, 40% { opacity: 1; } 55%, 85% { opacity: .3; } 100% { opacity: 1; } }
+
+/* Le chicche di Natale nei disegni delle case (16/12): sopra la casa di «Come funziona» Babbo Natale che si cala dal
+   camino, l'albero alla finestra e la ghirlanda; sopra il palazzo di «Se affitti» Babbo Natale affacciato, un albero
+   alla finestra e le lucine sull'albero del cortile. Un disegno a parte sopra quello della casa, con lo stesso tratto,
+   che compare quando la casa ha finito di tracciarsi. Si scarica solo a Natale; i movimenti stanno nei disegni e si
+   fermano con «meno animazioni». */
+[data-natale] .casa-disegno, [data-natale] .disegno-grande { position: relative; }
+[data-natale] .casa-disegno::after, [data-natale] .disegno-grande::after {
+  content: ''; position: absolute; pointer-events: none; aspect-ratio: 2 / 1;
+  background: url('/assets/img/natale-casa.svg') 0 0 / 100% 100% no-repeat;
+}
+[data-natale] .casa-disegno::after { top: 0; left: 50%; width: min(100%, 600px); translate: -50% 0; }
+[data-natale] .disegno-grande::after { top: 8px; left: 0; width: 100%; background-image: url('/assets/img/natale-palazzo.svg'); }
+.vivo[data-natale] [data-disegno][data-traccia]::after { opacity: 0; }
+.vivo[data-natale] [data-disegno][data-traccia][data-visto]::after { animation: natale-chicca .5s ease .9s both; }
+@keyframes natale-chicca { from { opacity: 0; } to { opacity: 1; } }

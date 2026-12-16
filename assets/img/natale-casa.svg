@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" fill="none" stroke="#27302A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .gambe { transform-origin: 126px 30px; animation: scalcia 1.6s ease-in-out infinite; }
+  @keyframes scalcia { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+}
+</style>
+<!-- Il camino sulla falda destra del tetto -->
+<path d="M121 35.6V27M131 27v16.1"/>
+<path d="M119.5 27h13" />
+<!-- Babbo Natale che si cala: le gambe rosse e gli stivali fuori dal camino -->
+<g class="gambe">
+  <path d="M123.4 26.5V17" stroke="#B3261E" stroke-width="3.6" stroke-linecap="butt"/>
+  <path d="M128.6 26.5V18.5" stroke="#B3261E" stroke-width="3.6" stroke-linecap="butt"/>
+  <path d="M121.3 26.4h9.4" stroke="#FFFDF8" stroke-width="2.4"/>
+  <path d="M121.4 16.6h4" stroke="#FFFDF8" stroke-width="1.8"/>
+  <path d="M126.6 18.1h4" stroke="#FFFDF8" stroke-width="1.8"/>
+  <path d="M123.4 15.4V12.6h-3.4" stroke="#27302A" stroke-width="3.4"/>
+  <path d="M128.6 16.9V14.1h3.4" stroke="#27302A" stroke-width="3.4"/>
+</g>
+<!-- L'albero dietro la finestra di sinistra, con la stella -->
+<path d="M91.5 60.5l-3.4 6.4h6.8z" fill="#2F7A4A" stroke="#2F7A4A" stroke-width="1"/>
+<path d="M91.5 66.9v1.6" stroke="#6B3D0C" stroke-width="1.2"/>
+<circle cx="91.5" cy="60" r="0.9" fill="#E8B23A" stroke="none"/>
+<!-- La luce calda nella finestra di destra -->
+<rect x="116.2" y="59.2" width="8.6" height="9.6" fill="#F6C463" fill-opacity=".55" stroke="none"/>
+<!-- La ghirlanda sulla porta -->
+<circle cx="106" cy="80" r="2.6" stroke="#2F7A4A" stroke-width="1.6"/>
+<circle cx="106" cy="82.4" r=".7" fill="#B3261E" stroke="none"/>
+</svg>
