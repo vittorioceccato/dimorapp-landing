@@ -8,7 +8,7 @@
 //      landing.css non scrive colori; nell'HTML gli unici colori sono quelli dei disegni delle case;
 //   3. le storie: racconto, carte, piè di pagina e articoli coincidono con strumenti/storie.mjs (parola per parola),
 //      e negli articoli pubblici non c'è l'azione dell'app né l'etichetta personale;
-//   4. prezzi, prova e pacchetti coincidono con la tabella qui sotto; le domande frequenti sono dieci, nel loro ordine;
+//   4. prezzi, prova e prezzo fondatori coincidono con la tabella qui sotto (quella di lib/piani.ts dell'app); le domande frequenti sono dieci, nel loro ordine;
 //   5. le risorse caricate vengono solo dal sito stesso (più lo script delle statistiche di Vercel, a quel percorso, e iubenda);
 //      nessun altro script di terzi, il tag di Google solo dopo il consenso (sezione 12), nessun cookie scritto dallo script;
 //   6. i collegamenti vanno solo all'app (login, termini, privacy), alle policy di iubenda, alle pagine e sezioni che esistono, al mailto
@@ -236,27 +236,38 @@ const piede = HTML.slice(HTML.indexOf('<!--PIEDE-NOVITA-->'), HTML.indexOf('<!--
 verifica(STORIE.every((s) => piede.includes(`href="${indirizzoArticolo(s.id)}"`)) && piede.includes(`href="${INDIRIZZO_NOVITA}"`) && !piede.includes('canone-a-meta'), 'il piè di pagina porta a tutti gli articoli pubblicati e a /novita');
 verifica(!esiste('novita/canone-a-meta.html'), 'la pagina del canone a metà non c\'è');
 
-/* ---------- 4. Prezzi e domande (testi di oggi, corretti il 22/10) ---------- */
+/* ---------- 4. Prezzi e domande (piani del 16/12 sera: Casa, Dimora, Plus, oltre 15 case «Scrivici»; prova di 14 giorni) ---------- */
 sezione('4. Prezzi e domande');
 const PIANI = {
-  'Dimora':      { anno: '59 €',  mese: '6,90 €',  immobili: 3,  letture: 20, gb: 5,  regalo: 20, risparmio: '23,80 €' },
-  'Dimora Plus': { anno: '119 €', mese: '12,90 €', immobili: 10, letture: 40, gb: 10, regalo: 40, risparmio: '35,80 €' },
-  'Dimora Max':  { anno: '219 €', mese: '22,90 €', immobili: 25, letture: 80, gb: 20, regalo: 80, risparmio: '55,80 €' },
+  'Dimora': { anno: '79 €',  mese: '8,90 €',  case: 5,  gb: 5,  fondatori: '59 €',  risparmio: '27,80 €' },
+  'Plus':   { anno: '149 €', mese: '15,90 €', case: 15, gb: 10, fondatori: '119 €', risparmio: '41,80 €' },
 };
+{
+  // Casa (16/12 sera): una casa, solo annuale, niente fondatori, e dice che cosa non comprende.
+  const i = HTML.indexOf('data-piano="Casa"');
+  const scheda = testo(HTML.slice(i, HTML.indexOf('</article>', i)));
+  for (const t of ['29 €', '1 casa', '2 GB di archivio', 'Solo annuale.', 'La tua casa, in ordine.']) verifica(scheda.includes(t), `Casa: «${t}»`);
+  verifica(!/fondatori|al mese/.test(scheda), 'Casa: niente prezzo fondatori né mensile');
+  const j = HTML.indexOf('data-piano-oltre');
+  verifica(j > i && HTML.slice(j, HTML.indexOf('</article>', j)).includes('href="mailto:assistenza@dimorapp.com"'), '«Più di 15 case»: la scheda porta alla mail dell assistenza');
+}
 const cent = (s) => { const m = /^(\d+)(?:,(\d{2}))? €$/.exec(s); return +m[1] * 100 + +(m[2] || 0); };
 for (const [nome, p] of Object.entries(PIANI)) {
   const i = HTML.indexOf(`data-piano="${nome}"`);
   const scheda = testo(HTML.slice(i, HTML.indexOf('</article>', i)));
-  for (const t of [p.anno, p.mese, `Fino a ${p.immobili} immobili`, `${p.letture} letture AI al mese`, `${p.gb} GB di archivio`, `${p.regalo} letture AI in più`, `Con l'annuale risparmi ${p.risparmio}`]) verifica(scheda.includes(t), `${nome}: «${t}»`);
+  for (const t of [p.anno, p.mese, `Fino a ${p.case} case`, `${p.gb} GB di archivio`, `Prezzo fondatori: ${p.fondatori} l'anno invece di ${p.anno}, per i primi 50 abbonati.`, `Con l'annuale risparmi ${p.risparmio}`]) verifica(scheda.includes(t), `${nome}: «${t}»`);
   verifica(cent(p.mese) * 12 - cent(p.anno) === cent(p.risparmio), `${nome}: il risparmio è dodici mesi meno l'annuale`);
 }
 const risparmioMax = Math.max(...Object.values(PIANI).map((p) => (cent(p.mese) * 12 - cent(p.anno)) / (cent(p.mese) * 12)));
 verifica(testo(HTML).includes(`risparmi fino al ${Math.floor(risparmioMax * 100)}%`), "l'interruttore dice il risparmio massimo, arrotondato per difetto");
-verifica(testo(HTML).includes("30 giorni, 20 letture con l'AI e 1 GB di archivio, senza carta e senza addebiti automatici. Tutte le funzioni, senza limite di immobili."), 'la prova gratuita, parola per parola');
-const faqLetture = (/<details class="domanda"><summary><h3>Come funzionano le letture AI\?<\/h3>[\s\S]*?<\/details>/.exec(HTML) || [''])[0];
+verifica(testo(HTML).includes("14 giorni con tutte le funzioni, fino a 15 case. La lettura dei documenti con l'AI è inclusa. Non ti chiediamo la carta."), 'la prova gratuita, parola per parola');
+verifica(!/data-piano="Dimora Max"|Dimora Max/.test(HTML), 'niente piano Max');
+verifica(Object.values(PAGINE).every((h) => !/30 giorni gratis|prova è gratuita: 30 giorni|· BETA|letture AI al mese|pacchetti aggiuntivi/.test(h)), 'nessuna pagina dice 30 giorni di prova, BETA, letture contate o pacchetti');
+verifica(Object.values(PAGINE).every((h) => !h.includes('piede-basso') || h.includes('© 2026 Dimora · Vittorio Ceccato, Via Buzzaccarini 81, 35124 Padova')), 'in ogni piè di pagina chi vende: nome e indirizzo');
+const faqLetture = (/<details class="domanda"><summary><h3>Come funziona la lettura dei documenti\?<\/h3>[\s\S]*?<\/details>/.exec(HTML) || [''])[0];
 const sezionePrezzi = testo(HTML.slice(HTML.indexOf('id="prezzi"'), HTML.indexOf('id="sicurezza"')));
-verifica(testo(faqLetture).includes('Ti servono più letture? Ci sono i pacchetti aggiuntivi: 10 letture a 4,90 €, 20 a 7,90 €, 100 a 34,90 €. Valgono 12 mesi e si comprano con un piano attivo.') && (testoPagina.match(/pacchetti aggiuntivi/g) || []).length === 1 && !sezionePrezzi.includes('pacchetti'), 'i pacchetti: una volta sola, nella domanda «Come funzionano le letture AI?», fuori dalla sezione dei prezzi');
-const DOMANDE = ['Per chi è pensata Dimora?', 'Non basta ChatGPT?', 'Che cosa succede alla fine della prova?', 'Quanto costa dopo la prova?', 'Come funzionano le letture AI?', 'Quali documenti legge?', 'Quanto può essere lungo un documento?', 'I miei documenti sono al sicuro?', 'Serve installare qualcosa?', 'Posso portare via i miei dati?'];
+verifica(testo(faqLetture).includes('La lettura è inclusa nella prova e in ogni piano.') && !sezionePrezzi.includes('pacchetti'), 'la lettura è inclusa, senza numeri né pacchetti');
+const DOMANDE = ['Per chi è pensata Dimora?', 'Non basta ChatGPT?', 'Che cosa succede alla fine della prova?', 'Quanto costa dopo la prova?', 'Come funziona la lettura dei documenti?', 'Quali documenti legge?', 'Quanto può essere lungo un documento?', 'I miei documenti sono al sicuro?', 'Serve installare qualcosa?', 'Posso portare via i miei dati?'];
 const domande = [...HTML.matchAll(/<details class="domanda"><summary><h3>([^<]+)<\/h3>/g)].map((m) => entita(m[1]));
 verifica(JSON.stringify(domande) === JSON.stringify(DOMANDE), 'le dieci domande nel loro ordine', domande.join(' | '));
 verifica(!/<details class="domanda" open/.test(HTML), 'le domande partono chiuse');
@@ -511,9 +522,9 @@ verifica(typeof provaConsenso('dimorapp.com', '', []).ascolti.click === 'functio
 
 // 13. I piani (11/11): blocchi allineati fra i tre riquadri, le frasi sotto in un blocco solo
 sezione('13. I piani');
-verifica(CSS.includes(".piano { display: grid; grid-row: span 6; grid-template-rows: subgrid; gap: 12px; align-content: start; }") && CSS.includes("[data-periodo='mese'] .piano { grid-row: span 4; }") && (HTML.match(/<article class="piano[ "]/g) || []).length === 3, "i blocchi dei tre piani stanno sulle stesse righe (subgrid), con l'annuale e col mensile");
+verifica(CSS.includes(".piano { display: grid; grid-row: span 6; grid-template-rows: subgrid; gap: 12px; align-content: start; }") && CSS.includes("[data-periodo='mese'] .piano { grid-row: span 4; }") && (HTML.match(/<article class="piano[ "]/g) || []).length === 4, "i blocchi delle quattro schede stanno sulle stesse righe (subgrid), con l'annuale e col mensile");
 verifica(CSS.includes('.funzione { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }'), 'anche nelle funzioni del fascicolo icona, titolo e frase stanno sulle stesse righe');
-verifica(HTML.includes('<div class="piani-note">\n      <p>Nessun addebito automatico: alla fine della prova scegli tu se abbonarti.</p>\n    </div>') && CSS.includes('justify-items: center; text-align: center; font-size: var(--text-minimo);'), 'sotto i piani la frase sugli addebiti, centrata e piccola');
+verifica(HTML.includes('<div class="piani-note">\n      <p>Il prezzo fondatori vale solo con l\'annuale di Dimora e Plus e resta lo stesso per 2 anni.</p>') && CSS.includes('justify-items: center; text-align: center; font-size: var(--text-minimo);'), 'sotto i piani le frasi su fondatori, IVA e rinnovo, centrate e piccole');
 verifica(Object.values(PAGINE).every((h) => !/possono ancora cambiare/.test(h)), 'nessuna pagina dice più che piani e prezzi possono ancora cambiare');
 
 // 14. L'ottavo giro (11/11): ritmo e animazioni. Un'animazione parte quando la sezione entra, dura meno di un secondo,
@@ -542,11 +553,13 @@ const nomiFila = [...fila.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => entita(m[1]
 verifica(JSON.stringify(nomiFila) === JSON.stringify(TIPI_IN_FILA) && TIPI_IN_FILA.length >= 20 && new Set(TIPI_IN_FILA).size === TIPI_IN_FILA.length && HTML.indexOf('<!--TIPI-->') > HTML.indexOf('data-numero') && fila.includes('aria-label="Alcuni dei documenti che Dimora riconosce"'), `la fila dei nomi sotto il numero: ${TIPI_IN_FILA.length} nomi, quelli di strumenti/storie.mjs (dal catalogo dell'app)`);
 verifica(CSS.includes('.vivo .tipi[data-gira] .tipi-fila { animation: scorre var(--durata, 120s) linear infinite; }') && CSS.includes('.vivo .tipi[data-gira]:hover .tipi-fila, .vivo .tipi[data-gira]:focus-within .tipi-fila, .vivo .tipi[data-gira][data-pausa] .tipi-fila { animation-play-state: paused; }') && /\n\.tipi-fila \{[^}]*flex-wrap: wrap;/.test(CSS) && JS.includes("c.setAttribute('aria-hidden', 'true');") && JS.includes('var VELOCITA_FILA = 36;'), 'la fila scorre piano e senza stacco, si ferma al passaggio del mouse; senza «vivo» è ferma e va a capo');
 // I testi spostati o tolti (punti 9, 11, 12)
-verifica(testo(apertura).includes('30 giorni gratis, senza carta.') && !testo(apertura).includes('20 letture') && !testo(apertura).includes('120'), "sotto il pulsante dell'apertura: «30 giorni gratis, senza carta.»; i 120 tipi fuori dalle spunte");
+verifica(testo(apertura).includes('14 giorni gratis, senza carta.') && !testo(apertura).includes('20 letture') && !testo(apertura).includes('120'), "sotto il pulsante dell'apertura: «14 giorni gratis, senza carta.»; i 120 tipi fuori dalle spunte");
 const quante = (t) => testoPagina.split(t).length - 1;
 verifica(quante('Più di 120 tipi') === 2 && testo(numero).includes('Più di 120 tipi') && testo(HTML.slice(HTML.indexOf('id="domande"'))).includes('Più di 120 tipi di documenti della casa: bollette'), 'i 120 tipi si dicono due volte: nella sezione del numero e nella domanda «Quali documenti legge?»', String(quante('Più di 120 tipi')));
 verifica(quante('aliquote ufficiali del tuo Comune') === 0 && testo(fascicolo).includes('IMU, condominio, polizze, rinnovi: le tiene in ordine') && testo(fascicolo).includes("Spese e documenti dell'anno, pronti da consegnare.") && quante('riepilogo in CSV e PDF, originali in un file ZIP') === 1, "nelle funzioni l'IMU resta una parola dell'elenco e il commercialista una riga; il pacchetto per esteso solo in «Se affitti»");
-verifica(/<article class="piano piano-evidenza" data-piano="Dimora">\n        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per iniziare<\/span><\/h4>/.test(HTML) && (HTML.match(/piano-evidenza/g) || []).length === 1 && CSS.includes('.piano-evidenza { border: 2px solid var(--c-principale); padding: 23px; }') && (HTML.match(/<span class="piano-lettura">un documento fino a 10 pagine è una lettura<\/span>/g) || []).length === 3, 'i prezzi: «Dimora» in evidenza (bordo verde, «Per iniziare»); in ogni piano «un documento fino a 10 pagine è una lettura»');
+verifica(/<article class="piano piano-evidenza" data-piano="Dimora">\n        <h4 class="piano-nome">Dimora <span class="piano-inizio">Per chi ha più di una casa<\/span><\/h4>/.test(HTML) && (HTML.match(/piano-evidenza/g) || []).length === 1 && CSS.includes('.piano-evidenza { border: 2px solid var(--c-principale); padding: 23px; }') && !HTML.includes('piano-lettura') && !/\d[\d.]* letture/.test(testo(HTML.slice(HTML.indexOf('id="prezzi"'), HTML.indexOf('id="sicurezza"')))), 'i prezzi: «Dimora» in evidenza (bordo verde, «Per chi ha più di una casa»); nessun numero di letture sulle schede');
+// Le letture (16/12 sera): il numero sta nella domanda sulla lettura, coi numeri di lib/piani.ts dell'app.
+verifica(testo(faqLetture).includes("la prova ne comprende 100, Casa 300 all'anno, Dimora 1.200 all'anno (100 al mese col mensile), Plus 3.000 all'anno (250 al mese)") && testo(faqLetture).includes('il documento si salva comunque'), 'la domanda sulla lettura dice le letture di ogni piano, e che al limite il documento si salva');
 // «Chi la usa»
 const chi = HTML.slice(HTML.indexOf('<!--CHI-LA-USA-->') + 17, HTML.indexOf('<!--/CHI-LA-USA-->'));
 verifica(HTML.indexOf('<!--CHI-LA-USA-->') > HTML.indexOf('id="storia"') && HTML.indexOf('<!--/CHI-LA-USA-->') < HTML.indexOf('class="telefono-sezione"') && Array.isArray(CHI_LA_USA.voci), '«Chi la usa» sta fra la storia del quaderno e i prezzi');
