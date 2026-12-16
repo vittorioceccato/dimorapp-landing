@@ -1039,3 +1039,22 @@
     if (mq.addEventListener) mq.addEventListener('change', ferma);
   });
 })();
+
+/* Il tocco di Natale (16/12/2026): dal 16 dicembre al 6 gennaio compresi, giorno di Roma, data-natale sull'<html> e la
+   fila di lucine in cima alla pagina (le regole stanno in landing.css, «Il tocco di Natale»). Il 7 gennaio sparisce da
+   sé. Per spegnerlo subito: NATALE_ACCESO = false. */
+(function () {
+  'use strict';
+  var NATALE_ACCESO = true, DAL = '12-16', AL = '01-06';
+  if (!NATALE_ACCESO) return;
+  var oggi;
+  try { oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(oggi)) return;
+  var md = oggi.slice(5);
+  if (md < DAL && md > AL) return;
+  document.documentElement.setAttribute('data-natale', '');
+  var lucine = document.createElement('span');
+  lucine.className = 'lucine-natale';
+  lucine.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(lucine, document.body.firstChild);
+})();
