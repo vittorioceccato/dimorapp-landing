@@ -19,7 +19,7 @@
   try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vivo'); } catch (e) {}
   // Il tocco di Natale (16/12/2026): dal 16/12 al 6/1, giorno di Roma. Qui, prima del primo disegno, così Dimorino in
   // apertura si scarica una volta sola, già col cappello (le regole in landing.css; lo stesso controllo in landing.js, dove sta l'unico interruttore,
-  NATALE_ACCESO, che toglie anche questo).
+  // NATALE_ACCESO, che toglie anche questo).
   try { var md = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date()).slice(5); if (md >= '12-16' || md <= '01-06') document.documentElement.setAttribute('data-natale', ''); } catch (e) {}
 </script>
 <title>Dimora: gestione di immobili e affitti, IMU e scadenze della casa</title>

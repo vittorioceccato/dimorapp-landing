@@ -86,6 +86,14 @@ const cssSenzaCommenti = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
 verifica(!/#[0-9a-f]{3,8}\b/i.test(cssSenzaCommenti), 'landing.css non scrive colori esadecimali', (cssSenzaCommenti.match(/#[0-9a-f]{3,8}\b/gi) || []).join(' '));
 verifica(!/\brgba?\(|\bhsla?\(|\boklch\(/i.test(cssSenzaCommenti), 'landing.css non scrive colori rgb/hsl/oklch');
 verifica(!/font-family:(?!\s*var\()/i.test(cssSenzaCommenti), 'landing.css usa solo i caratteri della veste');
+// Gli script in linea si leggono davvero: un errore di sintassi nella testa spegne «vivo» e con lui ogni animazione
+// (16/12, un commento andato a capo senza //).
+for (const [p, h] of Object.entries(PAGINE)) {
+  for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    let ok = true; try { new Function(m[1]); } catch { ok = false; }
+    verifica(ok, `${p}: lo script in linea si legge senza errori`);
+  }
+}
 for (const [p, h] of Object.entries(PAGINE)) {
   const colori = new Set((h.match(/#[0-9A-Fa-f]{6}\b/g) || []).map((c) => c.toUpperCase()));
   const ammessi = new Set(['#27302A', '#CE7F33', '#F6EEDC', '#FAF3E3']); // il tratto, la porta, il fondo dei disegni; il colore del tema
