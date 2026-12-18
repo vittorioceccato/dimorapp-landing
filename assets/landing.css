@@ -934,3 +934,34 @@ main p, main dd { max-width: var(--riga-max); }
 .vivo[data-natale] [data-disegno][data-traccia]::after { opacity: 0; }
 .vivo[data-natale] [data-disegno][data-traccia][data-visto]::after { animation: natale-chicca .5s ease .9s both; }
 @keyframes natale-chicca { from { opacity: 0; } to { opacity: 1; } }
+
+/* Il check-up dell'affitto (bozza del 18/12/2026, /check-up/affitto): pensato prima per il telefono a 390 px. Un campo
+   per riga, scelte grandi da toccare (almeno l'altezza di tocco), il risultato in righe con la cifra in evidenza. */
+.solo-lettore { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.check-up-domande { display: grid; gap: 22px; margin-top: 8px; }
+.cu-domanda { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cu-domanda-titolo { display: block; margin-bottom: 10px; padding: 0; font-weight: 700; font-size: 18px; color: var(--c-testo); }
+.campo-euro { display: flex; align-items: center; gap: 10px; max-width: 240px; padding: 0 14px; min-height: 52px; border: 1.5px solid var(--c-bordo-campo); border-radius: var(--radius-veste); background: var(--c-scheda); font-size: 20px; color: var(--c-secondario); }
+.campo-euro input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 20px; color: var(--c-testo); }
+.campo-euro:focus-within { border-color: var(--c-principale); box-shadow: 0 0 0 3px var(--c-stato-fondo); }
+.campo-data { display: flex; flex-wrap: wrap; gap: 10px; }
+.campo-data select { min-height: 52px; min-width: 130px; padding: 0 12px; border: 1.5px solid var(--c-bordo-campo); border-radius: var(--radius-veste); background: var(--c-scheda); font: inherit; font-size: 18px; color: var(--c-testo); }
+.campo-data select:focus { outline: 0; border-color: var(--c-principale); box-shadow: 0 0 0 3px var(--c-stato-fondo); }
+.scelte { display: flex; flex-wrap: wrap; gap: 10px; }
+.scelta { position: relative; display: inline-flex; }
+.scelta input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.scelta span { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 1.5px solid var(--c-bordo-campo); border-radius: 999px; background: var(--c-scheda); font-size: 17px; font-weight: 600; color: var(--c-testo); }
+.scelta input:checked + span { border-color: var(--c-principale); background: var(--c-stato-fondo); color: var(--c-principale); }
+.scelta input:focus-visible + span { box-shadow: 0 0 0 3px var(--c-stato-fondo); border-color: var(--c-principale); }
+.check-up-manca { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--c-ritardo); background: var(--c-scheda); color: var(--c-testo); font-weight: 600; }
+.check-up-vai { width: 100%; max-width: 360px; }
+.check-up-risultato { margin-top: 36px; display: grid; gap: 14px; outline: 0; scroll-margin-top: 90px; }
+.check-up-titolo { margin: 0 0 4px !important; }
+.check-up-riga { padding: 16px 18px; border: 1px solid var(--c-riga); border-radius: var(--radius-veste); background: var(--c-scheda); }
+.check-up-riga h3 { font-size: 18px; font-weight: 700; color: var(--c-testo); }
+.check-up-riga p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: var(--c-secondario); }
+.check-up-riga .check-up-cifra { margin-top: 6px; font-family: var(--font-titoli); font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--c-principale); font-variant-numeric: tabular-nums; }
+.check-up-riga .check-up-fonte { margin-top: 10px; font-size: var(--text-minimo); }
+.check-up-date { display: grid; gap: 8px; padding-left: 20px; font-size: 16.5px; color: var(--c-testo); }
+.check-up-azione { margin-top: 24px; }
+.check-up-azione p { font-size: var(--text-piccolo); color: var(--c-secondario); }
