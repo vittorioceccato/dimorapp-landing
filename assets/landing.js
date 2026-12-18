@@ -1231,7 +1231,7 @@
     }
     manca.hidden = true;
     uscita.textContent = '';
-    uscita.appendChild(el('h2', 'check-up-titolo', esito.aPosto ? 'Sei a posto: ecco le tre date che seguo per te.' : 'Ecco che cosa ho trovato.'));
+    uscita.appendChild(el('h2', 'check-up-titolo', esito.aPosto ? 'Sei a posto: ecco le tre date da tenere a mente.' : 'Ecco che cosa ho trovato.'));
     // Con «Sei a posto» le tre date vengono subito sotto il titolo che le annuncia.
     if (esito.date.length) {
       var lista = el('div', 'check-up-riga');
