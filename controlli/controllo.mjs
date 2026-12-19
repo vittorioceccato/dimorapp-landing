@@ -52,7 +52,10 @@ const JS = leggi('assets/landing.js');
 const ARTICOLI = Object.fromEntries(STORIE.map((s) => [s.id, esiste(`novita/${s.id}.html`) ? leggi(`novita/${s.id}.html`) : '']));
 const ELENCO = esiste('novita.html') ? leggi('novita.html') : '';
 const GUIDE_HTML = Object.fromEntries(GUIDE.map((g) => [g.id, esiste(`cosa-cambia/${g.id}.html`) ? leggi(`cosa-cambia/${g.id}.html`) : '']));
-const PAGINE = { '/': HTML, [INDIRIZZO_NOVITA]: ELENCO, ...Object.fromEntries(STORIE.map((s) => [indirizzoArticolo(s.id), ARTICOLI[s.id]])), ...Object.fromEntries(GUIDE.map((g) => [SEZIONE_GUIDE.indirizzo(g.id), GUIDE_HTML[g.id]])) };
+// Il check-up dell'affitto (bozza del 18/12/2026): una pagina a sé, fuori dalla mappa del sito finché la regia non dice sì.
+const CHECK_UP = '/check-up/affitto';
+const CHECK_UP_HTML = esiste('check-up/affitto.html') ? leggi('check-up/affitto.html') : '';
+const PAGINE = { '/': HTML, [CHECK_UP]: CHECK_UP_HTML, [INDIRIZZO_NOVITA]: ELENCO, ...Object.fromEntries(STORIE.map((s) => [indirizzoArticolo(s.id), ARTICOLI[s.id]])), ...Object.fromEntries(GUIDE.map((g) => [SEZIONE_GUIDE.indirizzo(g.id), GUIDE_HTML[g.id]])) };
 
 /* ---------- 1. I file ---------- */
 sezione('1. I file');
@@ -326,6 +329,8 @@ verifica(!/\bfetch\(|XMLHttpRequest|sendBeacon/.test(JS), 'lo script non chiama 
 /* ---------- 6. I collegamenti ---------- */
 sezione('6. I collegamenti');
 const FONTI = new Set([...STORIE, ...GUIDE.map((g) => ({ articolo: g }))].flatMap((s) => s.articolo.fonti.flatMap((f) => f.indirizzi)));
+// Le fonti del check-up: quelle delle guide, più la legge 392/1978 (le spese del condominio a carico dell'inquilino).
+FONTI.add('https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392');
 const APP = new Set([ISCRIZIONE, 'https://app.dimorapp.com/termini', 'https://app.dimorapp.com/privacy', 'https://www.iubenda.com/privacy-policy/83662325', 'https://www.iubenda.com/privacy-policy/83662325/cookie-policy']);
 const SEZIONI = new Set([...HTML.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const [p, h] of Object.entries(PAGINE)) {
@@ -363,6 +368,8 @@ for (const [p, h] of Object.entries(PAGINE)) {
   verifica(!!dati, `${p}: i dati strutturati si leggono`);
   if (dati && p === INDIRIZZO_NOVITA) {
     verifica(dati['@type'] === 'CollectionPage' && dati.hasPart.length === STORIE.length + GUIDE.length && descr === PAGINA_NOVITA.descrizione, '/novita: CollectionPage con tutti gli articoli');
+  } else if (dati && p === CHECK_UP) {
+    verifica(dati['@type'] === 'WebPage' && dati.url === ORIGINE + p && dati.description === descr, `${p}: WebPage con indirizzo e descrizione`);
   } else if (dati && p.startsWith('/cosa-cambia/')) {
     const g = GUIDE.find((x) => SEZIONE_GUIDE.indirizzo(x.id) === p);
     verifica(dati['@type'] === 'Article' && dati.headline === g.titolo && dati.datePublished === g.pubblicata && dati.mainEntityOfPage === ORIGINE + p && dati.description === g.sotto, `${p}: Article con titolo, data, indirizzo e descrizione`);
@@ -596,6 +603,65 @@ const ambra = [...cssSenzaCommenti.matchAll(/\n([^{}\n]+)\{[^}]*var\(--c-accento
 verifica(JSON.stringify(ambra) === JSON.stringify(['.apertura-motto .punto', '.riga-nuova', '.campi-vuoti b', '.cartellino', '.cartellino-punto']), "l'ambra segna solo la cosa da guardare: i punti del motto, la scadenza nuova, i campi che si compilano, i cartellini", ambra.join(' | '));
 verifica(!/--c-avviso-(fondo|testo)/.test(cssSenzaCommenti) && CSS.includes('.bollino { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-principale);') && CSS.includes('border-left: 3px solid var(--c-principale);'), "dove l'ambra era decorazione ora c'è il verde: il bollino della fotocamera, la riga del dato, le etichette dei piani");
 verifica(Object.values(PAGINE).every((h) => [...h.matchAll(/fill="#CE7F33"/g)].length >= 2 && !/stroke="#CE7F33"/.test(h)) && (HTML.match(/class="porta"[^>]*fill="#CE7F33"/g) || []).length === 3, "nell'HTML l'ambra è solo la porta: quella delle case a linea e quella del marchio");
+
+/* ---------- 16. Il check-up dell'affitto (bozza del 18/12/2026) ---------- */
+sezione("16. Il check-up dell'affitto");
+{
+  const h = CHECK_UP_HTML;
+  const t = testo(h);
+  // I testi della scheda «Le quattro mosse» (mossa 1), parola per parola.
+  for (const f of ["Quanto stai lasciando sul tavolo col tuo affitto?", 'Cinque domande, un minuto. Non ti chiedo nomi né documenti.', '1. Quanto è il canone al mese?', '2. Quando è partito il contratto?', '3. Che contratto è?', '4. Hai scelto la cedolare secca?', '5. La casa è in un condominio?', 'Fammi vedere', 'Tienilo in Dimora: 14 giorni gratis'])
+    verifica(t.includes(f), `check-up: «${f}»`);
+  for (const f of ['4+4', '3+2 concordato', 'Transitorio', 'Non lo so']) verifica(h.includes(`<span>${f}</span>`), `check-up: la scelta «${f}»`);
+  verifica(!leggi('sitemap.xml').includes('check-up'), 'check-up: fuori dalla mappa del sito (bozza)');
+  verifica(/data-istat-variazione="(-?\d+(\.\d+)?)" data-istat-mese="([a-z]+ \d{4})"/.test(h), "check-up: l'indice ISTAT scritto una volta, con il suo mese");
+  const [, varPag, , mesePag] = h.match(/data-istat-variazione="(-?\d+(\.\d+)?)" data-istat-mese="([a-z]+ \d{4})"/) || [];
+  verifica(t.includes(`${mesePag}, ${String(varPag).startsWith('-') ? '' : '+'}${String(varPag).replace('.', ',')}%`), "check-up: le fonti dicono lo stesso indice e lo stesso mese della pagina");
+  // Le regole si eseguono: il blocco del check-up gira con una finestra finta, senza la pagina.
+  const a = JS.indexOf("/* Il check-up dell'affitto");
+  const blocco = JS.slice(a, JS.indexOf('\n})();', a) + 6);
+  const finestra = {};
+  vm.runInNewContext(blocco, { window: finestra, document: { querySelector: () => null } });
+  const cu = finestra.dimoraCheckUp || {};
+  verifica(typeof cu.risultato === 'function', 'check-up: la regola si carica senza la pagina');
+  if (typeof cu.risultato === 'function') {
+    const D = { variazione: 3.4, meseIndice: 'agosto 2026', oggi: { anno: 2026, mese: 12 } };
+    const R = (x) => cu.risultato({ canone: 700, mese: 10, anno: 2023, tipo: '4+4', cedolare: 'no', condominio: 'no', ...x }, D);
+    const NB = '\u00a0';
+    // Il numero della scheda: € 700, +3,4% → € 23,80 al mese, € 285,60 → «€ 286» l'anno al 100%; € 214 al 75%.
+    let e = R({});
+    verifica(e.righe[0].cifra === `fra €${NB}214 e €${NB}286 l’anno` && e.righe[0].testi[0].includes(`da €${NB}700,00 a €${NB}723,80 al mese`), "check-up: 4+4 senza cedolare, la forbice 75%-100% e il canone a € 723,80 (il numero della scheda)", JSON.stringify(e.righe[0]));
+    verifica(e.righe[0].testi.some((x) => x.includes('il prossimo è ottobre 2027') && x.includes('mai gli anni passati')), "check-up: l'anniversario che viene, e mai arretrati");
+    verifica(e.righe[0].fonte === 'Indice ISTAT FOI senza tabacchi, agosto 2026: +3,4% in un anno. All’anniversario conta l’indice di allora.', "check-up: la fonte dell'indice nella riga");
+    e = R({ tipo: '3+2' });
+    verifica(e.righe[0].cifra === `fino a €${NB}214 l’anno` && e.righe[0].fonte.includes('16 gennaio 2017') && e.righe.some((x) => x.titolo === 'Canone concordato: meno tasse' && x.fonte.includes('commi 6 e 760')), 'check-up: concordato al massimo il 75%, e la riga di cedolare al 10% e IMU ridotta, con le fonti');
+    e = R({ cedolare: 'si' });
+    verifica(e.righe.every((x) => !x.cifra) && e.righe[0].titolo === 'Con la cedolare il canone non si aggiorna' && e.righe[0].testi[1].includes('raccomandata'), 'check-up: con la cedolare nessuna cifra ISTAT, e la domanda sulla rinuncia');
+    verifica(e.aPosto && e.date.length === 3 && e.fonteDate, 'check-up: senza niente da chiedere «Sei a posto», con le tre date e la loro fonte');
+    e = R({ cedolare: 'si', condominio: 'si' });
+    verifica(!e.aPosto && e.righe.some((x) => x.titolo === 'Spese del condominio' && x.fonte === 'Legge 392/1978, articolo 9.' && x.testi.some((y) => y.includes('Non so ancora quanto'))), 'check-up: col condominio la riga delle spese, senza una cifra inventata');
+    e = R({ cedolare: 'non_so' });
+    verifica(e.righe[0].cifra && e.righe[0].testi.some((x) => x.includes('questa cifra non vale')), 'check-up: «Non lo so» sulla cedolare, la cifra con la sua condizione');
+    verifica(R({ cedolare: 'si' }).date.some((x) => x.startsWith('30 giugno e 30 novembre: la cedolare secca')), 'check-up: con la cedolare, la data della cedolare');
+    e = cu.risultato({ canone: 700, mese: 10, anno: 2023, tipo: '4+4', cedolare: 'no', condominio: 'no' }, { ...D, variazione: 0 });
+    verifica(e.aPosto && !e.date.some((x) => x.includes('cedolare')) && e.date.some((x) => x.includes('IRPEF')), 'check-up: senza la cedolare, le tre date non nominano la cedolare', JSON.stringify(e.date));
+    e = R({ tipo: '3+2' });
+    verifica(e.righe[0].testi[0].includes(`da €${NB}700,00 a €${NB}717,85 al mese`), 'check-up: concordato, il canone al 75% (€ 717,85)', e.righe[0].testi[0]);
+    verifica(R({ mese: 3, anno: 2026 }).righe[0].testi.some((x) => x.includes('il prossimo è marzo 2027')), "check-up: un mese già passato quest'anno, l'anniversario è l'anno dopo");
+    e = R({ tipo: 'transitorio', mese: 3, anno: 2022 });
+    verifica(e.righe.every((x) => !x.cifra) && e.righe[0].titolo === 'Contratto transitorio' && e.righe[0].fonte.includes('431/1998'), 'check-up: transitorio partito da più di 18 mesi, nessuna cifra');
+    verifica(/if \(esito\.errore\) \{[\s\S]*?uscita\.hidden = true;[\s\S]*?azione\.hidden = true;[\s\S]*?return;/.test(blocco), "check-up: con un errore il risultato di prima si nasconde");
+    e = R({ tipo: 'transitorio', mese: 10, anno: 2025 });
+    verifica(e.righe[0].testi.some((x) => x.includes('solo se il contratto lo prevede')), 'check-up: transitorio, solo se il contratto lo prevede');
+    verifica(cu.risultato({ canone: 700, mese: 10, anno: 2023, tipo: '4+4', cedolare: 'no', condominio: 'no' }, { ...D, variazione: -0.2 }).righe[0].cifra === null, "check-up: con l'indice sceso nessuna cifra");
+    verifica(R({ mese: 12, anno: 2026 }).righe[0].testi.some((x) => x.includes('il prossimo è dicembre 2027')) && R({ mese: 12, anno: 2025 }).righe[0].testi.some((x) => x.includes('il prossimo è questo mese')), "check-up: l'anniversario non cade mai prima di un anno dal contratto");
+    verifica(R({ mese: 1, anno: 2027 }).errore && R({ canone: null }).errore.includes('1.250,50') && R({ tipo: '' }).errore === 'Manca una risposta alla domanda 3.', 'check-up: un dato che manca o non torna si chiede, una frase sola');
+    const leggiI = cu.leggiImporto;
+    verifica(JSON.stringify(['700', '1.250', '1.250,50', '700,5', '700.50', '€ 700', '', 'abc', '1,234,5', '0'].map(leggiI)) === JSON.stringify([700, 1250, 1250.5, 700.5, 700.5, 700, null, null, null, null]), "check-up: il canone si legge all'italiana, e quello che non si legge resta vuoto");
+    const tutti = [R({}), R({ tipo: '3+2' }), R({ cedolare: 'si' }), R({ condominio: 'si' }), R({ tipo: 'transitorio', anno: 2022 }), R({ canone: null }), R({ tipo: '' })].flatMap((x) => [x.errore || '', x.fonteDate || '', ...(x.date || []), ...(x.righe || []).flatMap((y) => [y.titolo, y.cifra || '', y.fonte, ...y.testi])]);
+    verifica(tutti.every((x) => !/ti spetta|hai diritto|—|garantit/i.test(x)), 'check-up: mai «ti spetta», nessun trattino lungo');
+  }
+}
 
 console.log(`\n${passati} controlli passati, ${falliti} falliti.`);
 process.exit(falliti ? 1 : 0);

@@ -1065,3 +1065,193 @@
   });
 })();
 
+
+/* Il check-up dell'affitto (bozza del 18/12/2026, /check-up/affitto). Cinque risposte, un risultato, tutto qui nel browser:
+   niente parte verso nessun indirizzo e niente si salva. L'indice ISTAT lo scrive la pagina (data-istat-variazione,
+   data-istat-mese), una volta sola. Le regole stanno in `risultato`, pura: il controllo della landing la esegue.
+   Regole di Dimora: «puoi chiedere», mai «ti spetta»; ogni riga con la sua fonte; con la cedolare niente cifra ISTAT;
+   solo da oggi in avanti, mai arretrati; un dato che manca si chiede, non si indovina. */
+(function () {
+  'use strict';
+
+  var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  var NB = '\u00a0';
+
+  /* Un importo scritto all'italiana: «700», «1.250», «1.250,50», «700,5». Un punto con una o due cifre dopo è la virgola
+     della tastiera inglese. Quello che non si legge è null: non diventa uno zero. */
+  function leggiImporto(s) {
+    var t = String(s == null ? '' : s).replace(/[€\s\u00a0]/g, '');
+    if (!t) return null;
+    var n;
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) n = Number(t.replace(/\./g, '').replace(',', '.'));
+    else if (/^\d+(,\d{1,2})?$/.test(t)) n = Number(t.replace(',', '.'));
+    else if (/^\d+\.\d{1,2}$/.test(t)) n = Number(t);
+    else return null;
+    return isFinite(n) && n > 0 ? n : null;
+  }
+
+  /* «€ 1.250» o «€ 1.250,50», con lo spazio che non va a capo. */
+  function euro(n, decimali) {
+    var v = decimali ? Math.round(n * 100) / 100 : Math.round(n);
+    var intero = Math.floor(v), dec = Math.round((v - intero) * 100);
+    var s = String(intero).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return '€' + NB + s + (decimali ? ',' + (dec < 10 ? '0' : '') + dec : '');
+  }
+  function percento(p) { return (p > 0 ? '+' : '') + String(p).replace('.', ',') + '%'; }
+
+  /* Il prossimo anniversario del contratto, da questo mese compreso. */
+  function anniversario(mese, anno, oggi) {
+    var a = mese >= oggi.mese ? oggi.anno : oggi.anno + 1;
+    if (a <= anno) a = anno + 1;
+    return { mese: mese, anno: a };
+  }
+
+  /* r: { canone, mese, anno, tipo: '4+4'|'3+2'|'transitorio'|'non_so', cedolare: 'si'|'no'|'non_so', condominio: 'si'|'no' }
+     d: { variazione: numero in percento, meseIndice: 'agosto 2026', oggi: { anno, mese } }
+     → { errore } oppure { aPosto, righe: [{ titolo, cifra, testi: [], fonte }], date: [] } */
+  function risultato(r, d) {
+    if (!(r.canone > 0)) return { errore: 'Scrivi il canone in cifre, per esempio 700 o 1.250,50.' };
+    if (!r.mese || !r.anno) return { errore: 'Manca quando è partito il contratto.' };
+    if (r.anno > d.oggi.anno || (r.anno === d.oggi.anno && r.mese > d.oggi.mese)) return { errore: 'Il contratto parte più avanti: controlla mese e anno.' };
+    if (!r.tipo) return { errore: 'Manca una risposta alla domanda 3.' };
+    if (!r.cedolare) return { errore: 'Manca una risposta alla domanda 4.' };
+    if (!r.condominio) return { errore: 'Manca una risposta alla domanda 5.' };
+
+    var righe = [];
+    var ann = anniversario(r.mese, r.anno, d.oggi);
+    var quando = ann.anno === d.oggi.anno && ann.mese === d.oggi.mese ? 'è questo mese' : 'è ' + MESI[ann.mese - 1] + ' ' + ann.anno;
+    var fonteIndice = 'Indice ISTAT FOI senza tabacchi, ' + d.meseIndice + ': ' + percento(d.variazione) + ' in un anno. All\u2019anniversario conta l\u2019indice di allora.';
+    // Il transitorio dura al massimo 18 mesi: partito da più tempo, non metto una cifra annua su un contratto che forse non c'è più.
+    var mesiDallInizio = (d.oggi.anno - r.anno) * 12 + (d.oggi.mese - r.mese);
+
+    if (r.cedolare === 'si') {
+      righe.push({
+        titolo: 'Con la cedolare il canone non si aggiorna',
+        cifra: null,
+        testi: ['Per tutta la durata della cedolare l\u2019aggiornamento ISTAT è sospeso, anche se il contratto lo prevede.',
+          'La rinuncia agli aggiornamenti è nel contratto, o l\u2019hai comunicata all\u2019inquilino con raccomandata?'],
+        fonte: 'Decreto legislativo 23/2011, articolo 3, comma 11; guida agli affitti dell\u2019Agenzia delle Entrate.',
+      });
+    } else if (r.tipo === 'transitorio' && mesiDallInizio > 18) {
+      righe.push({
+        titolo: 'Contratto transitorio',
+        cifra: null,
+        testi: ['Un contratto transitorio dura al massimo 18 mesi, e il tuo è partito da più tempo: controlla che cosa dice il contratto, o se è diventato un 4+4.'],
+        fonte: 'Legge 431/1998, articolo 5; decreto ministeriale 16 gennaio 2017.',
+      });
+    } else if (!(d.variazione > 0)) {
+      righe.push({
+        titolo: 'Aggiornamento ISTAT',
+        cifra: null,
+        testi: ['Nell\u2019ultimo anno l\u2019indice non è salito: per ora non c\u2019è niente da chiedere.'],
+        fonte: fonteIndice,
+      });
+    } else {
+      var v = d.variazione / 100, annuo = r.canone * 12 * v;
+      var testi = [];
+      var cifra;
+      if (r.tipo === '3+2') {
+        cifra = 'fino a ' + euro(annuo * 0.75) + ' l\u2019anno';
+        testi.push('Con il canone concordato al massimo il 75% della variazione: il canone può passare da ' + euro(r.canone, true) + ' a ' + euro(r.canone * (1 + v * 0.75), true) + ' al mese.');
+      } else {
+        cifra = 'fra ' + euro(annuo * 0.75) + ' e ' + euro(annuo) + ' l\u2019anno';
+        testi.push('Dipende dalla misura scritta nel contratto: il 75% o il 100% della variazione. Al 100% il canone passa da ' + euro(r.canone, true) + ' a ' + euro(r.canone * (1 + v), true) + ' al mese.');
+      }
+      testi.push(r.tipo === 'transitorio' ? 'Nel contratto transitorio l\u2019aggiornamento c\u2019è solo se il contratto lo prevede.' : 'Vale se il contratto lo prevede.');
+      testi.push('Si chiede all\u2019anniversario del contratto: il prossimo ' + quando + '. Conto solo da oggi in avanti, mai gli anni passati.');
+      if (r.cedolare === 'non_so') testi.push('Se hai scelto la cedolare secca, questa cifra non vale: con la cedolare il canone non si aggiorna.');
+      righe.push({ titolo: 'Puoi chiedere l\u2019aggiornamento ISTAT', cifra: cifra, testi: testi, fonte: fonteIndice + (r.tipo === '3+2' ? ' Il 75% per il concordato: decreto ministeriale 16 gennaio 2017, articolo 1, comma 9.' : '') });
+    }
+
+    if (r.tipo === '3+2') {
+      righe.push({
+        titolo: 'Canone concordato: meno tasse',
+        cifra: null,
+        testi: ['Nei Comuni ad alta tensione abitativa, con il canone concordato la cedolare secca è al 10%, invece del 21%.' + (r.cedolare === 'si' ? '' : ' Fai il conto col commercialista.'),
+          'L\u2019IMU di una casa affittata a canone concordato si paga ridotta del 25%.'],
+        fonte: 'Legge 160/2019, articolo 1, commi 6 e 760.',
+      });
+    }
+
+    if (r.condominio === 'si') {
+      righe.push({
+        titolo: 'Spese del condominio',
+        cifra: null,
+        testi: ['Una parte delle spese ordinarie (pulizia, luce delle scale, ascensore, riscaldamento) la paga l\u2019inquilino, se il contratto non dice altro.',
+          'Non so ancora quanto puoi chiedere: in Dimora lo leggo dal riparto del condominio.'],
+        fonte: 'Legge 392/1978, articolo 9.',
+      });
+    }
+
+    var aPosto = !righe.some(function (x) { return x.cifra; }) && r.tipo !== '3+2' && r.condominio !== 'si';
+    var date = aPosto ? [
+      '16 giugno e 16 dicembre: l\u2019IMU della casa.',
+      r.cedolare === 'si' ? '30 giugno e 30 novembre: la cedolare secca, con l\u2019IRPEF.' : '30 giugno e 30 novembre: l\u2019IRPEF, con il reddito dell\u2019affitto.',
+      MESI[r.mese - 1].charAt(0).toUpperCase() + MESI[r.mese - 1].slice(1) + ' di ogni anno: l\u2019anniversario del contratto.',
+    ] : [];
+    return { aPosto: aPosto, righe: righe, date: date, fonteDate: aPosto ? 'Legge 160/2019, articolo 1, comma 762; guida agli affitti dell\u2019Agenzia delle Entrate.' : null };
+  }
+
+  window.dimoraCheckUp = { risultato: risultato, leggiImporto: leggiImporto, euro: euro };
+
+  var pagina = document.querySelector('[data-check-up]');
+  if (!pagina) return;
+  var form = pagina.querySelector('[data-check-up-domande]');
+  var manca = pagina.querySelector('[data-check-up-manca]');
+  var uscita = pagina.querySelector('[data-check-up-risultato]');
+  var azione = pagina.querySelector('[data-check-up-azione]');
+  var dati = { variazione: Number(pagina.getAttribute('data-istat-variazione')), meseIndice: pagina.getAttribute('data-istat-mese') || '' };
+
+  function oggiRoma() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit' }).format(new Date()).split('-');
+      return { anno: Number(p[0]), mese: Number(p[1]) };
+    } catch (e) { var d = new Date(); return { anno: d.getFullYear(), mese: d.getMonth() + 1 }; }
+  }
+  function scelto(nome) { var x = form.querySelector('input[name="' + nome + '"]:checked'); return x ? x.value : ''; }
+  function el(tag, classe, testo) { var e = document.createElement(tag); if (classe) e.className = classe; if (testo != null) e.textContent = testo; return e; }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r = {
+      canone: leggiImporto(form.canone.value),
+      mese: Number(form.mese.value) || 0,
+      anno: Number(form.anno.value) || 0,
+      tipo: scelto('tipo'), cedolare: scelto('cedolare'), condominio: scelto('condominio'),
+    };
+    dati.oggi = oggiRoma();
+    var esito = risultato(r, dati);
+    if (esito.errore) {
+      manca.textContent = esito.errore;
+      manca.hidden = false;
+      // Un risultato di prima, con risposte diverse, non resta sotto l'avviso.
+      uscita.hidden = true;
+      azione.hidden = true;
+      return;
+    }
+    manca.hidden = true;
+    uscita.textContent = '';
+    uscita.appendChild(el('h2', 'check-up-titolo', esito.aPosto ? 'Sei a posto: ecco le tre date da tenere a mente.' : 'Ecco che cosa ho trovato.'));
+    // Con «Sei a posto» le tre date vengono subito sotto il titolo che le annuncia.
+    if (esito.date.length) {
+      var lista = el('div', 'check-up-riga');
+      var ul = el('ul', 'check-up-date');
+      esito.date.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      lista.appendChild(ul);
+      lista.appendChild(el('p', 'check-up-fonte', esito.fonteDate));
+      uscita.appendChild(lista);
+    }
+    esito.righe.forEach(function (x) {
+      var riga = el('div', 'check-up-riga');
+      riga.appendChild(el('h3', null, x.titolo));
+      if (x.cifra) riga.appendChild(el('p', 'check-up-cifra', x.cifra));
+      x.testi.forEach(function (t) { riga.appendChild(el('p', null, t)); });
+      riga.appendChild(el('p', 'check-up-fonte', x.fonte));
+      uscita.appendChild(riga);
+    });
+    uscita.hidden = false;
+    azione.hidden = false;
+    uscita.focus({ preventScroll: true });
+    uscita.scrollIntoView({ behavior: document.documentElement.classList.contains('vivo') ? 'smooth' : 'auto', block: 'start' });
+  });
+})();
